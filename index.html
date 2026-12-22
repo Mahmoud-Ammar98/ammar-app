@@ -31,7 +31,7 @@ header b{font:600 21px "Barlow Semi Condensed",Arial,sans-serif}nav{display:flex
 #inst2{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#f47230;color:#1b0d05;font-weight:600}.find{position:relative;flex:1 1 230px;max-width:360px;margin-left:auto}.find input{width:100%;background:var(--deep2);border-color:#3a666b;color:#fff}.find input::placeholder{color:#b5cdca}
 #sug{position:absolute;z-index:8;left:0;right:0;top:48px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 10px 30px #0005}#sug button{display:flex;justify-content:space-between;width:100%;min-height:44px;align-items:center;border:0;background:none;padding:0 14px;text-align:left}#sug button:hover,#sug button.on{background:var(--soft)}
 </style>
-<header><div class="in"><b>Ammar App</b><nav aria-label="Screens"><a href="#field">Field</a><a href="#alerts">Alerts</a><a href="#jobs">Opportunities</a><a href="#problems">Problems</a><a href="#compare">Compare</a><a href="#check">Data check</a><a href="#update">Update</a></nav><button id="inst2" type="button" hidden>Install on desktop</button>
+<header><div class="in"><b>Ammar App</b><nav aria-label="Screens"><a href="#field">Field</a><a href="#alerts">Alerts</a><a href="#jobs">Opportunities</a><a href="#problems">Problems</a><a href="#history">History</a><a href="#compare">Compare</a><a href="#check">Data check</a><a href="#update">Update</a></nav><button id="inst2" type="button" hidden>Install on desktop</button>
 <div class="find"><input id="find" type="search" autocomplete="off" placeholder="Find a well: 318, I-318, iss-318" aria-label="Find a well"><div id="sug" hidden></div></div></div></header>
 <div id="nbar" hidden style="background:#b8431c;color:#fff"><div class="in" style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:10px"><b id="nbt" style="flex:1;min-width:220px"></b><a href="#alerts" id="nbgo" style="color:#fff;font-weight:600;min-height:44px;display:inline-flex;align-items:center">See the changes</a><button id="nbx" type="button" aria-label="Close" style="border:0;background:none;color:#fff;font-size:26px;width:44px;height:44px">×</button></div></div>
 <div id="load" class="in sec mut">Loading the well data…</div>
@@ -66,11 +66,14 @@ th button{border:0;background:none;padding:0;font-weight:600;min-height:32px;col
 </style>
 <div id="wh"><div class="in"><div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between"><h1 id="wn"></h1><button id="addc" type="button" style="min-height:44px;padding:0 16px;border:1px solid #9fc4bf;border-radius:6px;background:none;color:#fff">Compare with other wells</button></div><p class="mut" id="ws" style="margin-top:8px"></p><div class="kp" id="wk"></div></div></div>
 <div id="note" hidden><p class="in" id="nt"></p></div>
+<div class="in sec" id="wsr" hidden style="padding-bottom:0"><h2>Tubing and rods in the well</h2><div class="two" style="margin-top:12px"><section id="wst"></section><section id="wsd"></section></div></div>
 <div class="in sec" id="wnb" hidden style="padding-bottom:0"><h2>Notes</h2><p class="mut sm" style="margin-top:4px">Notes on this well's cells in Last Status Of Wells</p><div class="scroll"><table id="wnt" style="margin-top:8px"></table></div></div>
 <div class="in sec" id="wcs"><div class="tools" style="justify-content:space-between;margin-top:0"><h2>Daily production</h2><div class="seg" id="wr"></div></div><svg id="wc" role="img" aria-label="Daily rates, water cut, temperature and fluid level"></svg><p class="mut sm" id="wcn"></p>
 <details style="margin-top:12px"><summary style="min-height:44px;padding-top:10px;cursor:pointer">Last 30 days as a table</summary><div class="scroll"><table id="wt"></table></div></details></div>
 <div class="in sec" id="wls" hidden style="padding-top:0"><h2>Whole life, monthly</h2><p class="mut sm" id="wln" style="margin-top:4px"></p><div class="kpi" id="wlk"></div><svg id="wlc" role="img" aria-label="Monthly oil, total fluid, water cut and steam over the well's life" style="margin-top:14px"></svg></div>
 <div class="in sec two" style="padding-top:0"><section><h2>Casing</h2><div id="cas"></div></section><section id="det"></section></div>
+<style>.wj details{border-top:1px solid var(--line)}.wj summary{cursor:pointer;min-height:44px;padding:10px 0}.wj p{white-space:pre-line;overflow-wrap:anywhere;margin:0 0 14px;max-width:90ch}</style>
+<div class="in sec" id="wwo" hidden style="padding-top:0"><h2>Workover history</h2><p class="mut sm" id="won" style="margin-top:4px"></p><div class="tools"><input id="woq" type="search" autocomplete="off" placeholder="Search these jobs: packer, scale, parted…" aria-label="Search this well's jobs" style="flex:1 1 240px;max-width:420px"></div><div id="woj" class="wj"></div><button class="alt" id="wom" type="button" hidden style="margin-top:12px"></button></div>
 <div class="in sec" id="wfl" hidden style="padding-top:0"><h2>Fluid level tests</h2><p class="mut sm" style="margin-top:4px" id="wfn"></p><div class="scroll"><table id="wft" style="margin-top:8px"></table></div></div>
 </main>
 
@@ -110,6 +113,10 @@ th button{border:0;background:none;padding:0;font-weight:600;min-height:32px;col
 <style>details.ck{border-top:1px solid var(--line);padding-bottom:18px}details.ck summary{cursor:pointer;min-height:48px;padding-top:18px}details.ck summary h2{display:inline;font-size:22px}#kj{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}#kj button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:none}#kj b{color:var(--acc)}</style>
 <div class="in sec"><h1 id="kh"></h1><p class="mut" style="margin-top:10px;max-width:70ch">Numbers in the latest report that break a rule or look copied, and records missing from the other files. Fix them in Excel, then load the file again on Update.</p>
 <div id="kj"></div><div id="kl"></div><h2 id="gh" style="margin-top:36px"></h2><p class="mut sm" style="margin-top:6px">Wells in the latest report whose record is missing from another file.</p><div id="gl"></div></div></main>
+<main id="history" hidden><div class="in sec"><h1>Workover history</h1><p class="mut" id="hyn" style="margin-top:10px;max-width:70ch"></p>
+<div class="tools"><div class="seg" id="hyv"></div></div>
+<div class="tools"><input id="hyq" type="search" autocomplete="off" placeholder="Well or word: I-318, packer, parted…" aria-label="Search the history by well or word" style="flex:1 1 240px;max-width:380px"><select id="hya" aria-label="Activity"></select><select id="hyb" aria-label="Block"></select><select id="hyp" aria-label="Period"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option><option value="" selected>All years</option></select><label id="hydl" style="display:none;align-items:center;gap:8px;min-height:44px"><input id="hyd" type="checkbox" style="width:20px;height:20px;min-height:0"> Only wells where the two files differ</label></div>
+<p id="hyc" class="mut sm" aria-live="polite" style="margin:4px 0 10px"></p><div id="hyj" class="wj"></div><div class="scroll" id="hyw" hidden><table id="hyt"></table></div><button class="alt" id="hym" type="button" hidden style="margin-top:14px"></button></div></main>
 <main id="update" hidden>
 <style>
 #drop{border:2px dashed light-dark(#8fb0ab,#3c6663);border-radius:12px;background:var(--soft);padding:30px 22px;margin-top:22px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}#drop.on{border-color:#f47230}
@@ -126,6 +133,7 @@ th button{border:0;background:none;padding:0;font-weight:600;min-height:32px;col
 <tr><td><b>1.xlsx</b> (daily report)<td>Adds the report's day for every well (All wells sheet): rates, status, temperature, DFL, field and block totals, charts, whole-life history, alerts, opportunities. Also today's downtime reasons (DTA sheet)<td>Every day
 <tr><td><b>Production DB.xlsm</b><td>Rebuilds all daily history from the Data sheet. Use it to correct past days<td>When past days change
 <tr><td><b>Last Status Of Wells</b><td>Pumps, last tag, notes, tools and accessories, DVT, well problems<td>Every week and after a workover
+<tr><td><b>Workover History.xlsx</b><td>Every job of each well, and the number of tubing joints and rods left in the well by the last job that lists them<td>Every week and after a workover
 <tr><td><b>Well problems.xlsx</b><td>Problems on file<td>After a change
 <tr><td><b>00 Well Data 00.xlsx</b><td>Casing (Casing data sheet), drilling dates, coordinates<td>New wells or a casing change
 <tr><td><b>Wellhead Data.xlsx</b><td>Casing head size, working pressure, maker<td>After a change
@@ -138,6 +146,7 @@ th button{border:0;background:none;padding:0;font-weight:600;min-height:32px;col
 <script type="application/json" id="d:field.json">null</script>
 <script type="application/json" id="d:blocks.json">null</script>
 <script type="application/json" id="d:life.json">null</script>
+<script type="application/json" id="d:wo.json">null</script>
 <script type="application/json" id="d:h/00.json">null</script>
 <script type="application/json" id="d:h/01.json">null</script>
 <script type="application/json" id="d:h/02.json">null</script>
@@ -343,6 +352,8 @@ const KINDS = [
   ['DVT records', (n, h) => n == 'wellswithdvt' && h[0] == 'well', (o, r) => { const v = [clean(r[1]), clean(r[2])]; if (v[0] || v[1]) o.dvt = v; }],
   ['Pumps', (n, h) => n == 'laststatusofwells' && h[2] == 'well' && h[14] == 'dateofrih', (o, r) => {
     const p = {kind: clean(r[11]), size: clean(r[12]), cond: clean(r[13]), rih: date(r[14]), clr: clean(r[16]), sn: clean(r[17]), mfg: clean(r[18]), depth: clean(r[20]), tag: clean(r[31]), tagd: date(r[32])}; for (const k in p) if (p[k] == null) delete p[k];
+    const g = {pjb: clean(r[21]), t27: clean(r[22]), t35: clean(r[23]), tt: clean(r[24]), pja: clean(r[25]), r78: clean(r[26]), r1: clean(r[27]), rt: clean(r[28]), pony: clean(r[29]), pol: clean(r[30])}; for (const k in g) if (g[k] == null || g[k] === ' ') delete g[k];
+    if (Object.keys(g).length) o.str = g; else delete o.str;
     o.pump = p; o.note = clean(r[37]); o.lsp = clean(r[38]); o.head = [clean(r[34]) ?? o.head?.[0] ?? null, clean(r[33]) ?? o.head?.[1] ?? null, o.head?.[2] ?? null]; }, r => wellName(r[2]) || wellName(r[1])],
   ['Well headers', (n, h) => h[0] == 'completionname' && h[2] == 'alias' && h.includes('reservoir'), (o, r, f) => {
     const g = o.hdr = f ? {} : o.hdr || {}, set = (k, v) => { v = clean(v); if (v != null && g[k] == null) g[k] = v; }, cls = String(r[11] ?? '').toLowerCase();
@@ -365,27 +376,89 @@ const KINDS = [
   ['Downtime today', (n, h) => { const k = h.indexOf('wellno'); return k >= 0 && h[k + 1] == 'hrsdown' && h.includes('dta'); }, (o, r, f, h) => {
     const k = h.indexOf('wellno'), v = [clean(r[k + 1]), round(num(r[k + 2])), clean(r[k + 3]), clean(r[k + 4]), clean(r[k + 5]), clean(r[k + 7])]; if (v.some(x => x != null)) o.dta = v; }, (r, h) => wellName(r[h.indexOf('wellno')]), 'dta'],
 ];
-async function details(book, wells, info, name, quiet) {
+/* ---------- Workover History: joints and rods as left in the well, read from the text of each job ---------- */
+const plain = s => String(s ?? '').replace(/[“”„″]|[‘’′`´']{2}/g, '"').replace(/[‘’′`´]/g, "'").replace(/\s*½/g, ' 1/2').replace(/\s*¼/g, ' 1/4').replace(/\s*¾/g, ' 3/4').replace(/\s*⅞/g, ' 7/8').replace(/[×*]/g, 'x').replace(/(\d) ?\/ ?([248])\b/g, '$1/$2').replace(/(\d)\s*-\s*(\d\/\d)/g, '$1 $2').replace(/(?<![\d.])3\s*\.\s*5\b/g, '3 1/2').replace(/\s+/g, ' ');
+const TBG = /(?<![\d.\/'"] ?)\b(\d{1,3})\s*(?:new|used|same)?\s*x\s*(?:new |used |same )?(3 1\/2|2 7\/8|2 3\/8|4 1\/2)\s*"?(?!\s*(?:x|\d+(?:\.\d+)? ?(?:ft|')))([^•;:]{0,45})/gi;
+const ROD = /(?<![\d.\/'"] ?)\b(\d{1,3})\s*(?:new|used|same)?\s*x\s*(?:new |used |same )?(1 1\/8|7\/8|3\/4|5\/8|1(?! ?\d?\s*\/|\.\d| \d))\s*"?([^•;:]{0,30})/gi;
+const LABEL = /(rods?|tbg|tubing|production|prod\.?|completion|kill|acid(?: stimulation)?|injection)\s+strings?(?:\s+data)?\s*[:;]|\bTBG\s*:/gi;
+const STOP = /\bnotes?\b|\bnb\s*:|\breplaced\b|\bPOOH\b|\bRIH\b|\bplan\b|\bswitched\b|HPJSM|\(\s*[UL]D\s*[,-]/i;
+function count(t, re, bad) {
+  const a = []; re.lastIndex = 0;
+  for (let m; (m = re.exec(t));) { const n = +m[1], tail = m[3].split(/\d \d\/\d|\(/)[0], cut = /^.{0,40}?\b(?:jts?|jnts?|joints?|rods)\b/i.exec(tail)?.[0] ?? tail.split(/,|&|\+|- |\band\b|\d{1,3}\s*(?:x|ft)\b/i)[0].replace(n > 12 && bad == NOTR ? /pony.*|polish.*/i : /$^/, ''); if (n && n <= 130 && !bad.test(cut) && !/pony rods?\s*[:;-]*\s*$/i.test(t.slice(Math.max(0, m.index - 16), m.index))) a.push([n, m[2]]); re.lastIndex = m.index + m[0].length - m[3].length; }
+  return a;
+}
+const NOTJ = /pup|p\/j|pony|std|stand|nipple|x\.?o\b|packer|pkr|pump|hgr|hanger/i, NOTR = /pony|polish|valve|gate|mg|bar|pup|jt|jnt|joint|tbg/i;
+/* returns {t:[[joints,size]...], k:'kill string', r:[[rods,size]...]} for what one job's text says was left in the well */
+function strings(text) {
+  const s = plain(text), out = {}, L = [...s.matchAll(LABEL)]; let near = -999;
+  L.forEach((m, i) => {
+    const from = m.index + m[0].length, stop = i + 1 < L.length ? L[i + 1].index : s.length, w = (m[1] || 'tbg').toLowerCase();
+    let b = s.slice(from, Math.min(stop, from + 420)); const e = STOP.exec(b); if (e) b = b.slice(0, e.index);
+    const r = count(b, ROD, NOTR);
+    if (w.startsWith('rod')) { if (r.length) out.r = r; return; }
+    const t = count(b, TBG, NOTJ); if (t.length) { out.t = m.index - near < 160 ? out.t.concat(t) : t; out.k = /kill|acid|injection/.exec(w)?.[0]; near = m.index; }
+    if (r.length && /rods?\b/i.test(b)) out.r = r;
+  });
+  const c = s.toLowerCase().lastIndexOf('completion data');
+  if (c >= 0) { let b = s.slice(c, c + 900); const e = STOP.exec(b); if (e) b = b.slice(0, e.index); if (!out.t) { const t = count(b, TBG, NOTJ); if (t.length) out.t = t; } if (!out.r) { const r = count(b, ROD, NOTR); if (r.length && /rods?\b/i.test(b)) out.r = r; } }
+  if (!out.r) {                            // no list: "RIH with 52 x 1" rods, 8 ft pony rods, polished rod"
+    for (const m of s.matchAll(/RIH (?:w\/|with)[^.;]{0,160}/gi)) { const r = count(m[0], ROD, NOTR); if (r.length && /x (?:1|7\/8) ?"[^;]{0,60}?(?:pony|\d ?(?:ft )?x 1 1\/4)/i.test(m[0]) && r.reduce((x, y) => x + y[0], 0) > 15) out.r = r; }
+  }
+  if (!out.t) {                            // "RIH with 10 x 3 1/2" joints as kill string"
+    const m = [...s.matchAll(/RIH (?:w\/|with|same)?((?:(?!POOH|RIH)[^;•]){0,70}?)(?:(kill string)|secur(?:e|ed|ing) (?:the )?well)((?:(?!POOH|RIH)[^;•]){0,40})/gi)].pop();
+    if (m) { const b = (m[1] + (m[2] ? ' ' + m[3] : '')).replace(/"\s*(?=\d+ ?x)/gi, ' '), t = count(b, TBG, /pup|p\/j|pkr|packer/i), n = /(?<![\d\/])(\d{1,2})\s*(?:x\s*)?(3 1\/2|2 7\/8)?\s*"?\s*(?:tbg |tubing )?(?:jts?|jnts?|joints?)\b/i.exec(b), v = t.length ? [m[2] && !count(m[3], TBG, /$^/).length ? t[t.length - 1] : t[0]] : n ? [[+n[1], n[2] || null]] : null;
+      if (v && (m[2] || v[0][0] >= 5 && v[0][0] <= 20 && !/P\/T/i.test(m[1]))) { out.t = v; out.k = 'kill'; } }
+  }
+  const d = [...s.matchAll(/pump intake(?: set| back)?\s*(?:at|@|=|:)?\s*@?\s*(\d{3,4}(?:\.\d+)?)/gi)].pop(); if (d) out.d = +d[1];
+  return out;
+}
+const MOVET = /(?:POOH|RIH|L\/D)[^.;•]{0,60}?(?:tbg|tubing|production|prod\.?|completion|kill|acid) ?(?:strings?|jts?|jnts?|joints?|pump)\b/i, MOVER = /(?:POOH|RIH)[^.;•]{0,60}?(?:rod string|rods string|rotor|(?:[3-9]|\d\d) ?x ?(?:1|7\/8) ?" ?rods)/i;
+/* jobs of one well, newest first: [date, activity, text]. Returns the last listed strings and whether a later job moved them without a new list */
+function lastStrings(jobs) {
+  const o = {n: jobs.length}; let mt = 0, mr = 0;
+  for (const [d, , text] of jobs) {
+    if (o.t && o.r) break; const x = strings(text);
+    if (!o.t) { if (x.t && x.k && o.r && o.rd > d) mt++;   /* rods went in later, so this was only for a while */ else if (x.t) { o.t = x.t; o.td = d; if (x.k) o.k = x.k; if (mt) o.tm = mt; if (x.d && !x.k && Math.abs(x.t.reduce((a, b) => a + b[0], 0) * 31.2 + 40 - x.d) > 130) o.tx = Math.round(x.d); } else if (MOVET.test(plain(text))) mt++; }
+    if (!o.r) { if (x.r) { o.r = x.r; o.rd = d; if (mr) o.rm = mr; if (x.d && Math.abs(x.r.reduce((a, b) => a + b[0], 0) * 25 + 35 - x.d) > 130) o.rx = Math.round(x.d); } else if (MOVER.test(plain(text))) mr++; }
+  }
+  return o;
+}
+const pack = async s => { const b = new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); let t = ''; for (let i = 0; i < b.length; i += 8192) t += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(t); };
+/* every job of the wells in the file replaces what the app had for those wells */
+async function workovers(jobs, wells, info, name, work) {
+  if (typeof CompressionStream == 'undefined') throw Error('cannot be read in this browser. On iPhone, update to iOS 16.4 or later, or do the update from a computer.');
+  let rows = 0, changed = 0, both = 0;
+  for (const [w, a] of jobs) {
+    a.sort((x, y) => x[0] < y[0] ? 1 : x[0] > y[0] ? -1 : 0); rows++;
+    const o = wells[w], was = JSON.stringify(o.wo), z = o.wo = lastStrings(a); if (JSON.stringify(z) != was) changed++; if (z.t && z.r) both++;
+    work.jobs[w] = await pack(JSON.stringify(a));
+  }
+  work.changed = true; info.push({file: name, what: `Workover history: jobs of every well, with tubing joints and rods (both found for ${both} wells)`, rows, changed});
+}
+async function details(book, wells, info, name, quiet, work) {
   let found = 0;
   for (const s of book.sheets) {
-    const n = norm(s.name); let kind, hd, hn, hits = new Set(), added = 0, seen = new Set(), acc = n == 'workoveritemsinwells' ? {} : null;
+    const n = norm(s.name); let kind, hd, hn, hits = new Set(), added = 0, seen = new Set(), acc = n == 'workoveritemsinwells' ? {} : null, jobs = null, jc;
     const cm = acc || n == 'laststatusofwells' ? await book.notes(s) : null;
     await book.rows(s, (r, i) => {
       if (acc) { if (i > 6) for (const c in TOOLS) { const w = wellName(r[c]); if (w && !(acc[w] ||= []).some(a => a.startsWith(TOOLS[c]))) { const t = cm?.[i]?.[c]; acc[w].push(TOOLS[c] + (t ? ' — ' + t : '')); } } return; }
-      if (!kind) { const h = Array.from({length: r.length}, (_, j) => norm(r[j])); kind = KINDS.find(k => k[1](n, h)); if (kind) { hd = r.map(v => String(v ?? '').replace(/\s+/g, ' ').trim()); hn = h; if (kind[4]) for (const w in wells) delete wells[w][kind[4]]; } return kind || i < 8 ? undefined : false; }
+      if (jobs) { const w = wellName(r[jc[0]]), d = r[jc[3]], x = String(r[jc[1]] ?? '').replace(/[ \t\r]+/g, ' ').trim(); if (!w || !wells[w] || typeof d != 'number' || d < 25000 || d > TODAY || !x) return; let a = jobs.get(w); if (!a) jobs.set(w, a = []); a.push([iso(d), String(clean(r[jc[2]]) || '').replace('Remidal', 'Remedial'), x]); return; }
+      if (!kind) { const h = Array.from({length: r.length}, (_, j) => norm(r[j])); if (h[0] == 'well' && ['operations', 'activity', 'date'].every(k => h.includes(k))) { jobs = new Map(); jc = [0, h.indexOf('operations'), h.indexOf('activity'), h.indexOf('date')]; return; } kind = KINDS.find(k => k[1](n, h)); if (kind) { hd = r.map(v => String(v ?? '').replace(/\s+/g, ' ').trim()); hn = h; if (kind[4]) for (const w in wells) delete wells[w][kind[4]]; } return kind || i < 8 ? undefined : false; }
       const w = (kind[3] || (x => wellName(x[0])))(r, hn); if (!w || (seen.has(w) && kind[0] == 'Pumps')) return;
       const had = wells[w]; if (!had && ['Well headers', 'Fluid level tests', 'Fluid level tests, dated', 'Water salinity', 'Water salinity, OFM', 'Downtime today'].includes(kind[0])) return; const o = had || {id: w}, before = JSON.stringify(o), fresh = !seen.has(w); seen.add(w); kind[2](o, r, fresh, hn); if (cm && kind[0] == 'Pumps') { const e = cm[i]; if (e) o.notes = Object.keys(e).map(c => [hd[c] || '', /date/i.test(hd[c] || '') ? date(r[c]) : clean(r[c]), e[c]]); else delete o.notes; } if (JSON.stringify(o) != before) { hits.add(w); if (!had) { wells[w] = o; added++; } }
     }, 40);
-    if (acc) { for (const w in wells) delete wells[w].acc; for (const w in acc) (wells[w] ||= {id: w}).acc = acc[w]; found++; info.push({file: name, what: 'Tools and accessories', rows: Object.keys(acc).length}); }
+    if (jobs) { if (jobs.size) { await workovers(jobs, wells, info, name, work); found++; } }
+    else if (acc) { for (const w in wells) delete wells[w].acc; for (const w in acc) (wells[w] ||= {id: w}).acc = acc[w]; found++; info.push({file: name, what: 'Tools and accessories', rows: Object.keys(acc).length}); }
     else if (kind) { found++; info.push({file: name, what: kind[0], rows: seen.size, changed: hits.size, added}); }
   }
   if (!found && !quiet) throw Error('has no sheet that the app recognises.');
 }
 
-onmessage = async ({data: {files, core, hist}}) => {
+onmessage = async ({data: {files, core, hist, wo}}) => {
   let name = '';
   try {
     const wells = Object.fromEntries(core.wells.map(o => [o.id, o])), info = []; let P = null, R = null; const reps = [];
+    const work = {jobs: JSON.parse(wo || 'null') || {}, changed: false};
     const rest = [];                       // production first, so the other files find every well
     for (const f of files) {
       name = f.name; postMessage({t: 'prog', name, done: 0, total: 1}); const b = await Book.open(f), s = b.sheets.find(x => norm(x.name) == 'data'); let at = 0;
@@ -401,10 +474,10 @@ onmessage = async ({data: {files, core, hist}}) => {
       for (const w in wells) for (const k of dyn) delete wells[w][k];
       for (const w in P.wells) Object.assign(wells[w] ||= {id: w}, P.wells[w]);
     }
-    for (const [b, n, q] of rest) { name = n; postMessage({t: 'prog', name, done: 0, total: 1}); await details(b, wells, info, n, q); }
+    for (const [b, n, q] of rest) { name = n; postMessage({t: 'prog', name, done: 0, total: 1}); await details(b, wells, info, n, q, work); }
     name = '';
     const list = Object.values(wells).sort((a, b) => { const x = a.id.split('-')[0], y = b.id.split('-')[0]; return x < y ? -1 : x > y ? 1 : a.id < b.id ? -1 : 1; });
-    postMessage({t: 'done', core: {wells: list, field: P ? P.field : core.field, blocks: P ? P.blocks : core.blocks}, hist: P ? P.hist : null, info});
+    postMessage({t: 'done', core: {wells: list, field: P ? P.field : core.field, blocks: P ? P.blocks : core.blocks}, hist: P ? P.hist : null, wo: work.changed ? JSON.stringify(work.jobs) : null, info});
   } catch (e) { postMessage({t: 'fail', msg: name ? `"${name}" ${e.message || 'could not be read.'}` : (e.message || 'The update could not be built.')}); }
 };
 </script>
@@ -419,6 +492,10 @@ let W=[],F=[],B=[],act=[],N=0,cur=null,H={},allH=null,cmp=[],crng=365,ptok=0,cto
 const tip=$('tip'),show=(e,h)=>{tip.innerHTML=h;tip.hidden=false;const r=tip.getBoundingClientRect();let x=e.clientX+16,y=e.clientY+14;if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y+r.height>innerHeight-8)y=e.clientY-r.height-12;tip.style.left=Math.max(6,x)+'px';tip.style.top=Math.max(6,y)+'px'},hide=()=>tip.hidden=true;
 const slug=w=>'#well-'+w.id.toLowerCase().replace(/[^a-z0-9]+/g,'-'),link=w=>`<a class="w" href="${slug(w)}">${E(w.id)}</a>`;
 const nice=m=>{const p=10**Math.floor(Math.log10(m||1));return[1,1.5,2,2.5,3,4,5,6,8,10].map(k=>k*p).find(v=>v>=m)};
+let CURW=null,WO=null,ALLJ=null;const woText=()=>CURW||document.getElementById('d:wo.json')?.textContent||'null';
+const jobsOf=async id=>{WO??=JSON.parse(woText())||{};const b=WO[id];if(!b)return[];const u=Uint8Array.from(atob(b),c=>c.charCodeAt(0));return JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text())};
+const allJobs=()=>ALLJ??=(async()=>{WO??=JSON.parse(woText())||{};const ids=Object.keys(WO),a=[];for(let i=0;i<ids.length;i+=40)(await Promise.all(ids.slice(i,i+40).map(jobsOf))).forEach((js,k)=>{for(const x of js)a.push([ids[i+k],...x])});return a.sort((x,y)=>x[1]<y[1]?1:x[1]>y[1]?-1:0)})();
+const brief=t=>{const m=[...t.slice(0,400).matchAll(/\(([^()]{8,110})\)/g)].map(x=>x[1]).find(x=>!/^\s*[A-Z]{1,3}\s*[,\-–]\s*[A-Z]{2}\b/.test(x)&&/[a-z]{3}/.test(x)),s=(m||t.replace(/^[\s(“"]*[A-Z]{1,3}\s*[,\-–]\s*[A-Z]{2}[\s)”"]*/,'')).replace(/\s+/g,' ').trim();return s.length>100?s.slice(0,98).trimEnd()+'…':s};
 let CURH=null;const get=async u=>{if(u.startsWith('mem:'))return JSON.parse(CURH[+u.slice(4)]);const el=document.getElementById('d:'+u);if(!el)throw Error(u);const v=JSON.parse(el.textContent);if(v==null)throw Error(u);return v};
 
 /* shared stacked time chart: panels share one date axis and one crosshair */
@@ -479,13 +556,54 @@ function bore(o){const c=o.cas;if(!c)return'<p class="mut" style="margin-top:10p
  return g+(S.length?`<div class="scroll" style="margin-top:14px"><table><thead><tr><th>String<th>Size, in<th>Weight<th>Grade<th>Thread<th class="n">Depth, ft</thead><tbody>${S.map(s=>`<tr><td>${s.n}<td>${E(s.od??'–')}<td>${E(s.wt??'–')}<td>${E(s.gr??'–')}<td>${E(s.th??'–')}<td class="n">${s.top?f0(s.top)+' to ':''}${f0(s.d)}`).join('')}</tbody></table></div>`:'')}
 const dl=(t,a)=>{a=a.filter(x=>x[1]!=null&&x[1]!=='');return a.length?`<h3 style="margin-top:24px">${t}</h3><dl>${a.map(x=>`<dt>${x[0]}<dd>${E(x[1])}`).join('')}</dl>`:''};
 
+/* joints and rods: the newest full list in the workover history, unless a later job moved the string and Last Status has another count */
+function pipes(o){const z=o.wo||{},s=o.str||{},sum=a=>a.reduce((x,y)=>x+y[0],0),sz=(a,u)=>a.map(x=>`${x[0]} × ${x[1]?x[1]+' in':'size not written'}`).join(' + '),kill=z.k&&z.t;
+ const one=(name,a,d,mv,bad,ls,lsz)=>{if(!a&&ls==null)return null;const n=a?sum(a):null,wo=a&&!(mv&&ls!=null&&ls!=n),L=[];
+  L.push(wo?sz(a):lsz,wo?`Listed in the job of ${fi(d)}`:'From Last Status Of Wells');
+  if(a&&ls!=null)L.push(n==ls?(wo?'Same count in Last Status Of Wells':''):wo?`<b>Last Status Of Wells says ${E(ls)}</b>`:`The job of ${fi(d)} listed ${n}, and later jobs moved the string without a new list`);else if(wo&&mv)L.push('<b>Later jobs moved the string without a new list</b>');
+  if(wo&&bad)L.push(`<b>Check it:</b> this count does not fit the pump intake written in the job, ${f0(bad)} ft`);return{v:wo?n:ls,wo,sz:wo?sz(a):lsz,h:L.filter(Boolean)}};
+ const t=one('',z.t,z.td,z.tm,z.tx,s.tt,[[s.t27,'2 7/8'],[s.t35,'3 1/2']].filter(x=>x[0]!=null).map(x=>x[0]+' × '+x[1]+' in').join(' + ')),r=one('',z.r,z.rd,z.rm,z.rx,s.rt,[[s.r78,'7/8'],[s.r1,'1']].filter(x=>x[0]!=null).map(x=>x[0]+' × '+x[1]+' in').join(' + '));
+ const out=kill&&t?.wo&&r&&(!z.rd||z.rd<z.td);if(out){r.h=[`Only a ${z.k} string is listed in the well since ${fi(z.td)}. The last rod string was ${E(r.v)} rods`,...r.h];r.v='–'}
+ if(!out&&t&&r?.wo&&s.rt==null&&r.v*25>t.v*32+150){r.h=[`The last rod string listed, ${E(r.v)} rods, is longer than the tubing now in the well, so it was taken as pulled`,...r.h];r.v='–'}
+ return{t,r,kill:kill&&t?.wo?z.k:null,z}}
+function inWell(o){const{t,r,kill,z}=pipes(o);
+ const box=(name,r)=>r?`<div class="big">${E(r.v)}</div><p><b>${name}</b></p>${r.h.map(x=>`<p class="mut sm">${x}</p>`).join('')}`:`<div class="big">–</div><p><b>${name}</b></p><p class="mut sm">No count on file</p>`;
+ $('wsr').hidden=!t&&!r;$('wst').innerHTML=box(kill?`tubing joints, ${kill} string`:'tubing joints',t);$('wsd').innerHTML=box('rods',r)}
+async function wellJobs(o){const n=o.wo?.n;$('wwo').hidden=!n;$('woj').innerHTML='';$('wom').hidden=true;$('woq').value='';if(!n)return;$('won').textContent='Loading the jobs…';let a;try{a=await jobsOf(o.id)}catch(e){if(cur==o)$('won').textContent='The workover history did not load.';return}if(cur!=o)return;let full=false;
+ const put=()=>{const q=$('woq').value.trim().toLowerCase(),r=q?a.filter(x=>(x[1]+' '+x[2]).toLowerCase().includes(q)):a,v=full?r:r.slice(0,5);$('won').textContent=q?`${r.length} of ${a.length} jobs`:`${a.length} jobs, ${fi(a[a.length-1][0])} to ${fi(a[0][0])}, newest first`;
+  $('woj').innerHTML=v.map((x,i)=>`<details${i||full?'':' open'}><summary><b>${fi(x[0])}</b> ${E(x[1])} <span class="mut sm">${E(brief(x[2]))}</span></summary><p>${E(x[2])}</p></details>`).join('');$('wom').hidden=r.length<=5||full;$('wom').textContent=`Show all ${r.length} jobs`};
+ $('woq').oninput=()=>{full=false;put()};$('wom').onclick=()=>{full=true;put()};put()}
+/* ---------- History screen: every job of the field, and joints and rods by well ---------- */
+let hyv='jobs',hyk=40,hyinit=false,hyT=0,hyA=null,hyW={};
+async function historyTab(){hyW=Object.fromEntries(W.map(o=>[o.id,o]));
+ if(!hyinit){hyinit=true;const again=()=>{hyk=40;hyDraw()};for(const i of['hya','hyb','hyp','hyd'])$(i).onchange=again;$('hyq').oninput=()=>{clearTimeout(hyT);hyT=setTimeout(again,220)};$('hym').onclick=()=>{hyk+=100;hyDraw()};seg($('hyv'),[['jobs','Jobs'],['pipes','Tubing and rods by well']],hyv,v=>{hyv=v;again()})}
+ const b=$('hyb').value,bl=[...new Set(W.map(o=>o.block).filter(Boolean))].sort();$('hyb').innerHTML='<option value="">All blocks</option>'+bl.map(x=>`<option value="${E(x)}">Block ${E(x)}</option>`).join('');$('hyb').value=bl.includes(b)?b:'';
+ if(!ALLJ)$('hyn').textContent='Loading the jobs of every well…';let a;try{a=await allJobs()}catch(e){ALLJ=null;$('hyn').textContent='The workover history did not load. Reload the page to try again.';return}
+ if(!a.length)$('hyn').textContent='There is no workover history in the app yet. Load Workover History.xlsx on the Update screen.';
+ else{const r=a.filter(x=>x[1]>=back(a,30));$('hyn').innerHTML=`<b>${f0(a.length)} jobs</b> on ${f0(new Set(a.map(x=>x[0])).size)} wells, ${fi(a[a.length-1][1])} to ${fi(a[0][1])}. Last 30 days: ${f0(r.length)} jobs on ${f0(new Set(r.map(x=>x[0])).size)} wells.`}
+ const v=$('hya').value,n={};for(const x of a)if(x[2])n[x[2]]=(n[x[2]]||0)+1;const k=Object.keys(n).sort((x,y)=>n[y]-n[x]);$('hya').innerHTML='<option value="">Every activity</option>'+k.map(x=>`<option value="${E(x)}">${E(x)} (${f0(n[x])})</option>`).join('');$('hya').value=k.includes(v)?v:'';hyA=a;hyDraw()}
+const nn=(n,w)=>f0(n)+' '+w+(n==1?'':'s');
+const back=(a,d)=>new Date(Date.parse(a[0][1])-(d-1)*864e5).toISOString().slice(0,10);
+/* "318" or "iss-318" finds the well; anything else is searched in the text */
+const hyWell=q=>{const m=/^(iss|css|i|c|zs|ob|ww|west|rahmi)?[\s-]*(\d{1,3})([a-z-]\w*)?$/i.exec(q);if(!m)return null;const p=(m[1]||'').toLowerCase(),pre={iss:'i',css:'c'}[p]||p,x=(m[3]||'').toLowerCase();return id=>{const k=/^([A-Za-z]+)-(\d+)(.*)$/.exec(id);return!!k&&(!pre||k[1].toLowerCase()==pre)&&+k[2]==+m[2]&&k[3].toLowerCase().startsWith(x)}};
+function hyDraw(){const a=hyA;if(!a)return;const q=$('hyq').value.trim(),isW=hyWell(q),b=$('hyb').value,J=hyv=='jobs';for(const i of['hya','hyp'])$(i).style.display=J?'':'none';$('hydl').style.display=J?'none':'inline-flex';$('hyw').hidden=J;$('hyj').hidden=!J;
+ const more=n=>{$('hym').hidden=n<=hyk;$('hym').textContent=`Show more (${f0(n-hyk)} left)`},nw='style="white-space:nowrap"';
+ if(J){const act=$('hya').value,p=+$('hyp').value,d0=p&&a.length?back(a,p):'',re=q&&!isW?new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+'),'i'):null;
+  const r=a.filter(x=>(!d0||x[1]>=d0)&&(!act||x[2]==act)&&(!b||hyW[x[0]]?.block==b)&&(!isW||isW(x[0]))&&(!re||re.test(x[3])||re.test(x[2])||re.test(x[0])));
+  $('hyc').textContent=r.length?`${nn(r.length,'job')} on ${nn(new Set(r.map(x=>x[0])).size,'well')}, newest first. Press a job to read it.`:a.length?'No job matches. Try another word, a longer period or every activity.':'';
+  $('hyj').innerHTML=r.slice(0,hyk).map(x=>`<details><summary><b ${nw}>${fi(x[1])}</b> ${hyW[x[0]]?link(hyW[x[0]]):E(x[0])} ${E(x[2])} <span class="mut sm">${E(brief(x[3]))}</span></summary><p>${E(x[3])}</p></details>`).join('');more(r.length);return}
+ const only=$('hyd').checked,sm=x=>x.reduce((m,y)=>m+y[0],0),L=[];
+ for(const o of W){if(b&&o.block!=b||q&&!(isW?isW(o.id):o.id.toLowerCase().includes(q.toLowerCase())))continue;const c=pipes(o);if(!c.t&&!c.r)continue;const z=c.z,s=o.str||{},x=!!z.t&&s.tt!=null&&sm(z.t)!=s.tt,y=!!z.r&&s.rt!=null&&sm(z.r)!=s.rt;if(!only||x||y)L.push([o,c,x,y])}
+ const src=(r,d)=>!r||r.v=='–'?'–':r.wo?fi(d):'Last Status',cell=(v,x)=>`<td class="n" ${nw}><b>${v==null?'–':E(v)}</b>${x?' ≠':''}`,size=r=>r&&r.v!='–'&&r.sz?r.sz:'–';
+ $('hyc').textContent=L.length?`${nn(L.length,'well')}. ≠ marks a count that differs between Workover History and Last Status Of Wells.`:'No well matches.';
+ $('hyt').innerHTML='<thead><tr><th>Well<th class="n">Tubing joints<th class="n">Rods<th>Tubing sizes<th>Rod sizes<th>Tubing from<th>Rods from<th class="n">Last Status, joints<th class="n">Last Status, rods<th>Block</thead><tbody>'+L.slice(0,hyk).map(([o,c,x,y])=>`<tr><td>${link(o)}${cell(c.t?.v,x)}${cell(c.r?.v,y)}<td ${nw}>${size(c.t)}${c.kill?' ('+c.kill+' string)':''}<td ${nw}>${size(c.r)}<td ${nw}>${src(c.t,c.z.td)}<td ${nw}>${src(c.r,c.z.rd)}<td class="n">${E(o.str?.tt??'–')}<td class="n">${E(o.str?.rt??'–')}<td>${E(o.block??'–')}`).join('')+'</tbody>';more(L.length)}
 async function well(o){cur=o;$('addc').onclick=()=>{cmp=[o.id,...cmp.filter(x=>x!=o.id)].slice(0,4);keep();location.hash='#compare'};$('wn').innerHTML=`${E(o.id)} ${o.st!=null&&o.last==last?`<span class="pill" style="vertical-align:middle">${SN[o.st]}</span>`:''}`;
  $('ws').textContent=[o.prod&&o.prod!=o.id?o.prod+' in the production report':'',o.block?'Block '+o.block:'',o.form?'Formation '+o.form:'',o.last?(o.last==last?'report of '+fi(o.last):'last reported '+fi(o.last)):'no production history'].filter(Boolean).join(', ');
  $('wk').innerHTML=o.last?[[f1(o.o),'BOPD'],[f1(o.q),'BFPD'],[pc(o.wc),'water cut'],[f0(o.t),'WHT, °C'],[f0(o.f),'DFL above pump, ft'],[E(o.whp??'–'),'WHP, psi'],[f1(o.hrs),'hours on']].map(k=>`<div><div class="big">${k[0]}</div><p class="mut">${k[1]}</p></div>`).join(''):'';
  const pl=probs(o);$('note').hidden=!pl.length;$('nt').innerHTML='<b>Problems:</b><ul style="margin:6px 0 0 20px">'+pl.map(x=>`<li><b>${E(x[0])}:</b> ${x[1]}`).join('')+'</ul>';
  const ft=o.flt||[],fdt=ft.some(x=>x[9]);$('wfl').hidden=!ft.length;$('wfn').textContent=fdt?'Last tests for this well in the Issran Field database (Fluid_Level table), oldest first.':'Last tests for this well in OFM FLUID LEVEL.xlsx, oldest first. That file\'s date column is a running series, not the test date, so no dates are shown.';$('wft').innerHTML=ft.length?'<thead><tr>'+(fdt?'<th>Date':'')+'<th class="n">Pump depth, ft<th>Casing<th class="n">Casing psi<th class="n">Liquid %<th class="n">DFL above pump, ft<th class="n">SFL above pump, ft<th class="n">SFL from surface, ft<th>Pump<th>Remarks</thead><tbody>'+ft.map(x=>`<tr>${fdt?`<td style="white-space:nowrap">${E(fi(x[9])||'–')}`:''}<td class="n">${f0(x[0])}<td>${E(x[1]=='O'?'Open':x[1]=='C'?'Closed':x[1]??'–')}<td class="n">${f0(x[2])}<td class="n">${f0(x[3])}<td class="n">${f0(x[4])}<td class="n">${f0(x[5])}<td class="n">${f0(x[6])}<td>${E(x[7]??'–')}<td>${E(x[8]??'')}`).join('')+'</tbody>':'';const ns=o.notes||[];$('wnb').hidden=!ns.length;$('wnt').innerHTML=ns.length?'<thead><tr><th>Column<th>Value<th>Note</thead><tbody>'+ns.map(x=>`<tr><td style="white-space:nowrap">${E(x[0]||'–')}<td>${E(x[1]==null?'–':/^\d{4}-\d\d-\d\d$/.test(x[1])?fi(x[1]):typeof x[1]=='number'?f1(x[1]).replace(/\.0$/,''):x[1])}<td>${E(x[2])}`).join('')+'</tbody>':'';
- $('cas').innerHTML=bore(o);wellLife(o);const p=o.pump||{},c=o.cas||[];
- $('det').innerHTML='<h2>Equipment and drilling</h2>'+(dl('Downhole pump',[['Type',p.kind],['Size',p.size],['Make',p.mfg],['Serial number',p.sn],['Condition',p.cond],['Run date',fi(p.rih)],['Clearance',p.clr],['Intake depth',p.depth&&f0(nv(p.depth))+' ft'],['Last tag',p.tag&&f0(nv(p.tag))+' ft'],['Last tag date',fi(p.tagd)]])+dl('Surface unit',[['Pump jack',o.pj],['Stroke and speed',o.sl],['Motor, hp',o.hp],['Motor, amp',o.amp]])+dl('Wellhead',[['Casing head size',o.head?.[0]==7.0625?'7 1/16 in':o.head?.[0]],['Working pressure',o.head?.[1]&&o.head[1]+' psi'],['Maker',o.head?.[2]]])+dl('Drilling and completion',[['Drilled',fi(c[0]||o.drill?.[0])],['Rig',c[1]||o.drill?.[1]],['Drilling note',o.drill?.[2]],['Completion',c[2]],['ORKB to TT',c[3]],['Deviation',c[4]],['DVT depth',o.dvt?.[0]||c[5]],['DVT note',o.dvt?.[1]]])+dl('Well header',(h=>[['Well type',h.type],['Pattern',h.pattern],['Area',h.area],['Satellite',h.sat],['Deviation',h.dev],['KB elevation, ft',h.kb],['TD, ft',h.td&&f0(h.td)],['Rig release',fi(h.rel)],['Drilling campaign',h.camp],['Casing type',h.csg],['Cement bond log',h.cbl],['Recompleted',fi(h.recomp)],['First acid job',fi(h.acid)],['Completions',(h.comp||[]).map(x=>x[0]+(x[1]?' ('+x[1]+')':'')).join('; ')]])(o.hdr||{}))+dl('Water salinity',o.sal?[['Last sample',`${f0(o.sal[1])} ppm on ${fi(o.sal[0])}`],['Lowest and highest',`${f0(o.sal[3])} to ${f0(o.sal[4])} ppm`],['Samples',o.sal[2]]]:[])+dl('Accessories and tools',(o.acc||[]).map(a=>{const i=a.indexOf(' — ');return i<0?[a,'Yes']:[a.slice(0,i),a.slice(i+3)]}))||'<p class="mut" style="margin-top:10px">No equipment or drilling record on file for this well.</p>');
+ inWell(o);wellJobs(o);$('cas').innerHTML=bore(o);wellLife(o);const p=o.pump||{},c=o.cas||[];
+ $('det').innerHTML='<h2>Equipment and drilling</h2>'+(dl('Downhole pump',[['Type',p.kind],['Size',p.size],['Make',p.mfg],['Serial number',p.sn],['Condition',p.cond],['Run date',fi(p.rih)],['Clearance',p.clr],['Intake depth',p.depth&&f0(nv(p.depth))+' ft'],['Last tag',p.tag&&f0(nv(p.tag))+' ft'],['Last tag date',fi(p.tagd)]])+dl('Tubing string in Last Status (joints)',[['2 7/8 in',o.str?.t27],['3 1/2 in',o.str?.t35],['Total joints',o.str?.tt],['Pup joints above pump, ft',o.str?.pja],['Pup joint below pump, ft',o.str?.pjb]])+dl('Rod string in Last Status (rods)',[['7/8 in',o.str?.r78],['1 in',o.str?.r1],['Total rods',o.str?.rt],['Pony rods, ft',o.str?.pony],['Polished rod',o.str?.pol]])+dl('Surface unit',[['Pump jack',o.pj],['Stroke and speed',o.sl],['Motor, hp',o.hp],['Motor, amp',o.amp]])+dl('Wellhead',[['Casing head size',o.head?.[0]==7.0625?'7 1/16 in':o.head?.[0]],['Working pressure',o.head?.[1]&&o.head[1]+' psi'],['Maker',o.head?.[2]]])+dl('Drilling and completion',[['Drilled',fi(c[0]||o.drill?.[0])],['Rig',c[1]||o.drill?.[1]],['Drilling note',o.drill?.[2]],['Completion',c[2]],['ORKB to TT',c[3]],['Deviation',c[4]],['DVT depth',o.dvt?.[0]||c[5]],['DVT note',o.dvt?.[1]]])+dl('Well header',(h=>[['Well type',h.type],['Pattern',h.pattern],['Area',h.area],['Satellite',h.sat],['Deviation',h.dev],['KB elevation, ft',h.kb],['TD, ft',h.td&&f0(h.td)],['Rig release',fi(h.rel)],['Drilling campaign',h.camp],['Casing type',h.csg],['Cement bond log',h.cbl],['Recompleted',fi(h.recomp)],['First acid job',fi(h.acid)],['Completions',(h.comp||[]).map(x=>x[0]+(x[1]?' ('+x[1]+')':'')).join('; ')]])(o.hdr||{}))+dl('Water salinity',o.sal?[['Last sample',`${f0(o.sal[1])} ppm on ${fi(o.sal[0])}`],['Lowest and highest',`${f0(o.sal[3])} to ${f0(o.sal[4])} ppm`],['Samples',o.sal[2]]]:[])+dl('Accessories and tools',(o.acc||[]).map(a=>{const i=a.indexOf(' — ');return i<0?[a,'Yes']:[a.slice(0,i),a.slice(i+3)]}))||'<p class="mut" style="margin-top:10px">No equipment or drilling record on file for this well.</p>');
  $('wcs').hidden=o.h==null;if(o.h==null){draw.w=null;return}
  $('wcn').textContent='Loading daily history…';const k=o.h;try{H[k]??=await get(src(k),1)}catch(e){delete H[k];$('wcn').textContent='The daily history did not load. Reload the page to try again.';return}if(cur!=o)return;
  const h=H[k].find(x=>x.id==o.id);if(!h){$('wcn').textContent='No daily history was found for this well.';draw.w=null;return}const n=h.q.length,e=h.s+n-1,g=(a,m,z)=>i=>{const v=h[a][i-h.s];return v==null||(z&&(v==0||v>z))?null:v/m},V={q:g('q',10),o:g('o',10),w:g('w',10,1000),t:g('t',1,350),f:g('f',1)},st=i=>h.st[i-h.s];
@@ -663,8 +781,8 @@ function gaps(){const g=[['Casing sizes and depths',o=>!(o.cas&&(o.cas[6]||o.cas
  $('gh').textContent=`Missing records: ${any.length} of ${act.length} wells`;$('gl').innerHTML=g.map(([n,f,s])=>{const r=act.filter(f);return`<section style="margin-top:24px"><h3>${n}: ${r.length} wells</h3><p class="mut sm" style="margin:4px 0 8px">Add them in ${s}</p><p style="line-height:2">${r.map(link).join(' &nbsp; ')||'Complete'}</p></section>`}).join('')}
 
 const draw={},redraw=()=>{for(const k in draw)draw[k]?.()};let last='',lw0=0;const ro=new ResizeObserver(()=>{const w=document.body.clientWidth;if(w!=lw0){lw0=w;redraw()}});
-function go(){hide();const h=location.hash.slice(1)||'field',o=h.startsWith('well-')&&W.find(x=>slug(x)=='#'+h),v=o?'well':h=='gaps'?'check':['alerts','jobs','problems','compare','check','update'].includes(h)?h:'field';for(const i of['field','well','alerts','jobs','problems','compare','check','update'])$(i).hidden=i!=v;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(v=='well')well(o);else if(v=='alerts')alerts();else if(v=='jobs')jobs();else if(v=='problems')problems();else if(v=='check')check();else if(v=='compare')compare();else if(v=='update')upd();else field();scrollTo(0,0)}
+function go(){hide();const h=location.hash.slice(1)||'field',o=h.startsWith('well-')&&W.find(x=>slug(x)=='#'+h),v=o?'well':h=='gaps'?'check':['alerts','jobs','problems','history','compare','check','update'].includes(h)?h:'field';for(const i of['field','well','alerts','jobs','problems','history','compare','check','update'])$(i).hidden=i!=v;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v=='well')well(o);else if(v=='alerts')alerts();else if(v=='jobs')jobs();else if(v=='problems')problems();else if(v=='history')historyTab();else if(v=='check')check();else if(v=='compare')compare();else if(v=='update')upd();else field();scrollTo(0,0)}
 const key=s=>s.toUpperCase().replace(/ISS/,'I').replace(/CSS/,'C').replace(/[^A-Z0-9]/g,'').replace(/([A-Z]+)0+(?=\d)/,'$1');
 let sel=0,hits=[];const sug=$('sug'),find=$('find');
 const look=()=>{const q=key(find.value);if(!q){sug.hidden=true;return}const n=/^\d+$/.test(q)?q.replace(/^0+/,''):null;hits=W.map(o=>{const k=key(o.id),d=k.replace(/^\D+/,'');const s=n?(d==n?0:d.startsWith(n)?2:9):(k==q?0:k.startsWith(q)?1:9);return[s+(o.last==last?0:.5),o]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,7).map(x=>x[1]);sel=0;sug.hidden=false;sug.innerHTML=hits.map((o,i)=>`<button type="button" class="${i?'':'on'}" data-i="${i}"><b>${E(o.id)}</b><span class="mut sm">${o.block?'Block '+E(o.block)+', ':''}${o.last==last?SN[o.st]??'':'not in latest report'}</span></button>`).join('')||'<p style="padding:12px 14px">No well by that name</p>'},pick=o=>{if(!o)return;find.value='';sug.hidden=true;find.blur();location.hash=slug(o)};
@@ -740,7 +858,7 @@ function setData(c,f){W=c.wells;F=c.field;B=c.blocks;src=f;H={};allH=null;cur=nu
  const v=$('fs').value;$('fs').innerHTML='<option value="">Any status</option>'+SN.map((s,i)=>act.some(o=>o.st==i)?`<option value="${i}">${s}</option>`:'').join('');if([...$('fs').options].some(o=>o.value==v))$('fs').value=v;
  $('ft').textContent=`Ammar App on this phone. Production from ${fd(0)} to ${fd(N-1)}, from Production DB and the daily reports. Casing, pumps, wellheads and problems come from the field's Excel files; whole-life history, well headers, fluid level tests and salinity from the Issran Field database.`;$('load').hidden=true;rows();go()}
 const clone=()=>({wells:W,field:F,blocks:B});
-const useHist=h=>{CURH=h;return h?k=>'mem:'+k:baked},WURL=URL.createObjectURL(new Blob([document.getElementById('reader').textContent],{type:'text/javascript'}));
+const useHist=(h,w)=>{CURH=h;CURW=w||null;WO=ALLJ=null;return h?k=>'mem:'+k:baked},WURL=URL.createObjectURL(new Blob([document.getElementById('reader').textContent],{type:'text/javascript'}));
 const when=t=>{const d=new Date(t);return`${d.getDate()} ${M[d.getMonth()]} ${d.getFullYear()}, ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
 function upd(){$('uh').textContent='The app has data up to '+fd(N-1);const c=saved?.cur;$('us').textContent=c?`Last update saved ${when(c.at)} from ${c.files.join(', ')}.`:'No update has been saved on this phone yet.';$('undo').hidden=!c;$('drop').hidden=busy||!!pend}
@@ -749,7 +867,7 @@ function read(list){const files=[...list].filter(f=>!f.name.startsWith('~$'));if
  worker?.terminate();worker=new Worker(WURL);const end=()=>{$('prog').hidden=true;worker.terminate();worker=null;lock(false)};
  worker.onerror=()=>{end();say('This file could not be read. Try again, or open it in Excel and save it once more.')};
  worker.onmessage=({data:m})=>{if(m.t=='prog'){$('pt').textContent='Reading '+m.name;$('track').firstChild.style.width=Math.round(m.done/m.total*100)+'%';return}end();if(m.t=='fail'){say(m.msg+' Nothing was changed.');return}review(m,files.map(f=>f.name))};
- const wk=worker;(async()=>{let hs=null;try{const nk=Math.max(...W.map(o=>o.h??-1))+1;hs=[];for(let k=0;k<nk;k++){$('pt').textContent=`Loading the daily history, part ${k+1} of ${nk}`;hs.push(await hist(k))}}catch(e){hs=null}if(worker===wk)wk.postMessage({files,core:clone(),hist:hs})})()}
+ const wk=worker;(async()=>{let hs=null;try{const nk=Math.max(...W.map(o=>o.h??-1))+1;hs=[];for(let k=0;k<nk;k++){$('pt').textContent=`Loading the daily history, part ${k+1} of ${nk}`;hs.push(await hist(k))}}catch(e){hs=null}if(worker===wk)wk.postMessage({files,core:clone(),hist:hs,wo:woText()})})()}
 function review(m,names){pend={...m,names};const f=m.core.field,n=f.length,z=f[n-1],old=n<N,same=n==N,l=dt(n-1).toISOString().slice(0,10),a=m.core.wells.filter(o=>o.last==l).length;let h='';
  if(m.hist){h+=`<p style="margin-top:10px;font-size:18px">${old?`This report ends on <b>${fd(n-1)}</b>.`:same?`Same last day, <b>${fd(n-1)}</b>, read again with any corrections.`:`<b>${n-N} new ${n-N==1?'day':'days'}</b>, up to ${fd(n-1)}.`} On that day: <b>${f0(z.o)} BOPD</b>, ${f0(z.q)} BFPD, ${a} wells reported.</p>`;const p=f[n-2];
   if(old)h+=`<p class="warn"><b>This file is older than the app.</b> Saving it would remove ${N-n} ${N-n==1?'day':'days'} of production.</p>`;else if(p&&z.o<p.o*.6)h+=`<p class="warn"><b>Check the last day.</b> Its oil is far below the day before (${f0(p.o)} BOPD), so the report may be incomplete.</p>`}
@@ -757,8 +875,8 @@ function review(m,names){pend={...m,names};const f=m.core.field,n=f.length,z=f[n
  $('rh').textContent='Check before saving';$('rb').innerHTML=h;$('save').textContent=true?'Save to the app':'Show for this visit only';$('rev').hidden=false;upd();$('rev').scrollIntoView({block:'start'});if(!(true))say('This view cannot save. Open the app signed in, as its owner or an editor, to keep the update.')}
 const IDB=()=>new Promise((res,rej)=>{const q=indexedDB.open('ammar-app',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
 const kv=async(k,v)=>{const d=await IDB();return new Promise((res,rej)=>{const t=d.transaction('kv',v===undefined?'readonly':'readwrite'),o=t.objectStore('kv'),q=v===undefined?o.get(k):v===null?o.delete(k):o.put(v,k);t.oncomplete=()=>res(q.result);t.onerror=t.onabort=()=>rej(t.error||Error('The browser refused to save.'))})};
-$('save').onclick=async()=>{if(!pend||busy)return;filePerm();const p=pend;lock(true);$('save').textContent='Saving…';try{const old=saved?.cur||null,cur={core:p.core,hist:p.hist||old?.hist||null,at:Date.now(),files:p.names};await kv('state',{cur,prev:old});saved={cur,prev:old};pend=null;$('rev').hidden=true;setData(cur.core,useHist(cur.hist));say('Saved on this phone. The app now shows data up to '+fd(N-1)+'.');afterSave()}
- catch(e){pend=null;$('rev').hidden=true;setData(p.core,useHist(p.hist||CURH));say('This app on this device cannot keep updates, so the new data is shown for this visit only. To keep it, update on the computer, press "Save a copy with the latest data" and open that copy here.')}$('save').textContent='Save to the app';lock(false)};
+$('save').onclick=async()=>{if(!pend||busy)return;filePerm();const p=pend;lock(true);$('save').textContent='Saving…';try{const old=saved?.cur||null,cur={core:p.core,hist:p.hist||old?.hist||null,wo:p.wo||old?.wo||null,at:Date.now(),files:p.names};await kv('state',{cur,prev:old});saved={cur,prev:old};pend=null;$('rev').hidden=true;setData(cur.core,useHist(cur.hist,cur.wo));say('Saved on this phone. The app now shows data up to '+fd(N-1)+'.');afterSave()}
+ catch(e){pend=null;$('rev').hidden=true;setData(p.core,useHist(p.hist||CURH,p.wo||CURW));say('This app on this device cannot keep updates, so the new data is shown for this visit only. To keep it, update on the computer, press "Save a copy with the latest data" and open that copy here.')}$('save').textContent='Save to the app';lock(false)};
 $('cancel').onclick=()=>{pend=null;$('rev').hidden=true;say('Discarded. Nothing was changed.');upd()};
 
 
@@ -768,7 +886,7 @@ const fillPack=pk=>{for(const k in pk){let el=document.getElementById('d:'+k);if
  let h=PRISTINE;for(const k in pk){const re=new RegExp('(<script type="application/json" id="d:'+k.replace(/[.\/]/g,'\\$&')+'">)[\\s\\S]*?(<\\/script>)');if(re.test(h))h=h.replace(re,(m,a,b)=>a+pk[k]+b);else h=h.replace('<script type="text/plain" id="reader">','<script type="application/json" id="d:'+k+'">'+pk[k]+'<\/script>\n<script type="text/plain" id="reader">')}PRISTINE=h};
 async function usePack(f){lock(true);say('Reading '+f.name+'…');try{const pk=parsePack(await f.text());if(!pk)throw Error('it is not a copy of Ammar App with data inside');await kv('pack',pk);await kv('state',null);try{await navigator.storage?.persist?.()}catch(e){}say('Loaded. Opening the app with the data from '+f.name+'…');setTimeout(()=>location.reload(),600)}catch(e){lock(false);say('"'+f.name+'" could not be used: '+(e?.message||'unknown problem')+'.')}}
 const build=()=>{let h=PRISTINE;const rep=(id,txt)=>{const re=new RegExp('(<script type="application/json" id="d:'+id.replace(/[.\/]/g,'\\$&')+'">)[\\s\\S]*?(<\\/script>)');if(!re.test(h))throw Error(id);h=h.replace(re,(m,a,b)=>a+txt.replace(/</g,'\\u003c')+b)};
- rep('meta.json',JSON.stringify({at:saved?.cur?.at||Date.now(),days:F.length}));rep('wells.json',JSON.stringify(W));rep('field.json',JSON.stringify(F));rep('blocks.json',JSON.stringify(B));if(CURH)CURH.forEach((t,k)=>rep('h/'+String(k).padStart(2,'0')+'.json',t));return h};
+ rep('meta.json',JSON.stringify({at:saved?.cur?.at||Date.now(),days:F.length}));rep('wells.json',JSON.stringify(W));rep('field.json',JSON.stringify(F));rep('blocks.json',JSON.stringify(B));if(CURW)rep('wo.json',CURW);if(CURH)CURH.forEach((t,k)=>rep('h/'+String(k).padStart(2,'0')+'.json',t));return h};
 $('exp').onclick=()=>{try{const h=build();
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));a.download=`Ammar App ${fd(N-1)}.html`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
  say(`A copy with data up to ${fd(N-1)} was saved as "Ammar App ${fd(N-1)}.html" in your Downloads folder. Send it to the phone and open it there.`)}catch(e){say('The copy could not be made: '+(e?.message||'unknown problem'))}};
@@ -781,12 +899,12 @@ async function afterSave(){BC?.postMessage({at:saved?.cur?.at||0});const h=await
  if(h===false){say(m+' The Ammar App file in the folder was not updated, because the browser was not allowed to write it. Save again and press Allow.');return}
  try{await writeFile(h);say(m+` "${h.name}" in the folder was updated too, so every computer and phone that opens it gets this data.`)}catch(e){say(m+' The Ammar App file in the folder could not be updated: '+(e?.message||'unknown problem'))}syncNote()}
 async function syncNote(){const h=await fileH();$('syncs').textContent=h?`Every save also writes the new data into "${h.name}". Keep that file in the Ammar folder on OneDrive: every computer that syncs the folder, and the phone's OneDrive or Files app, then opens it with the latest data.`:'Choose the Ammar App file in the Ammar folder once. After that every save writes the new data into it, so all copies that open that file are up to date.';$('unlink').hidden=!h;$('link').textContent=h?'Choose another file':'Choose the Ammar App file'}
-async function fromOther(){if(busy||pend)return;try{const st=await kv('state');if((st?.cur?.at||0)==(saved?.cur?.at||0))return;saved=st;if(st?.cur)setData(st.cur.core,useHist(st.cur.hist));else setData(base||(base=await start()),useHist(null));say('Updated from another window. The app now shows data up to '+fd(N-1)+'.')}catch(e){}}
+async function fromOther(){if(busy||pend)return;try{const st=await kv('state');if((st?.cur?.at||0)==(saved?.cur?.at||0))return;saved=st;if(st?.cur)setData(st.cur.core,useHist(st.cur.hist,st.cur.wo));else setData(base||(base=await start()),useHist(null));say('Updated from another window. The app now shows data up to '+fd(N-1)+'.')}catch(e){}}
 if(BC)BC.onmessage=fromOther;document.addEventListener('visibilitychange',()=>{if(!document.hidden)fromOther()});
 if(!self.showSaveFilePicker)$('sync').hidden=true;else{syncNote();
  $('link').onclick=async()=>{try{const h=await showSaveFilePicker({suggestedName:'Ammar App.html',types:[{description:'Ammar App',accept:{'text/html':['.html']}}]});await writeFile(h);try{await kv('file',h)}catch(e){say(`"${h.name}" now has the data up to ${fd(N-1)}, but this browser could not remember the file (${e?.name||'error'}), so later saves will not update it. Use "Save a copy with the latest data" instead.`);return}say(`"${h.name}" now has the data up to ${fd(N-1)}, and every save will update it.`)}catch(e){say(e?.name=='AbortError'&&!e.message?.includes('ermission')?'No file was chosen, so nothing changed. Press "Choose the Ammar App file" and press Save in the window that opens.':'The Ammar App file could not be linked ('+(e?.name||'error')+': '+(e?.message||'unknown problem')+').')}syncNote()};
  $('unlink').onclick=async()=>{try{await kv('file',null)}catch(e){}say('Saves no longer update the Ammar App file in the folder.');syncNote()}}
-$('undo').onclick=async()=>{if(busy||!saved?.cur)return;filePerm();lock(true);try{const p=saved.prev;await kv('state',p?{cur:p,prev:null}:null);saved=p?{cur:p,prev:null}:null;if(p)setData(p.core,useHist(p.hist));else setData(base||(base=await start()),useHist(null));say('The last update was removed. The app is back to '+fd(N-1)+'.');afterSave()}catch(e){say('Undo did not work, so nothing was changed.')}lock(false)};
+$('undo').onclick=async()=>{if(busy||!saved?.cur)return;filePerm();lock(true);try{const p=saved.prev;await kv('state',p?{cur:p,prev:null}:null);saved=p?{cur:p,prev:null}:null;if(p)setData(p.core,useHist(p.hist,p.wo));else setData(base||(base=await start()),useHist(null));say('The last update was removed. The app is back to '+fd(N-1)+'.');afterSave()}catch(e){say('Undo did not work, so nothing was changed.')}lock(false)};
 $('pick').onclick=()=>$('files').click();$('files').onchange=e=>{read(e.target.files);e.target.value=''};
 const dz=$('drop');dz.ondragover=e=>{e.preventDefault();dz.classList.add('on')};dz.ondragleave=()=>dz.classList.remove('on');dz.ondrop=e=>{e.preventDefault();dz.classList.remove('on');read(e.dataTransfer.files)};
 async function start(){const[w,f,b]=await Promise.all(['wells.json','field.json','blocks.json'].map(u=>get(u,1)));return{wells:w,field:f,blocks:b}}
@@ -808,6 +926,6 @@ function setup(){$('load').hidden=true;$('load').style.display='none';const d=do
 (async()=>{let st=null;try{st=await kv('state')}catch(e){}let FIRST=null;
  if(!EMB){let pk=null;try{pk=await kv('pack')}catch(e){}if(!pk&&!st?.cur){FIRST=await setup();pk={'wells.json':'[]','field.json':'[]','blocks.json':'[]'}}if(pk)fillPack(pk)}
  const META=(()=>{try{return JSON.parse(document.getElementById('d:meta.json').textContent)||{}}catch(e){return{}}})(),sd=st?.cur?.core?.field?.length||0;if(st?.cur&&(sd<(META.days||0)||sd==(META.days||0)&&(st.cur.at||0)<(META.at||0)))st=null;
- try{if(st?.cur){saved=st;setData(st.cur.core,useHist(st.cur.hist))}else setData(base=await start(),baked)}catch(e){try{saved=null;setData(base=await start(),baked);say('The saved update could not be opened, so this is the data the file started with.')}catch(e){$('load').textContent='The data did not load. Open the file again in Chrome or Edge.';return}}
+ try{if(st?.cur){saved=st;setData(st.cur.core,useHist(st.cur.hist,st.cur.wo))}else setData(base=await start(),baked)}catch(e){try{saved=null;setData(base=await start(),baked);say('The saved update could not be opened, so this is the data the file started with.')}catch(e){$('load').textContent='The data did not load. Open the file again in Chrome or Edge.';return}}
  upd();if(FIRST)read(FIRST)})();
 }</script><script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
