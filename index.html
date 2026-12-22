@@ -31,7 +31,7 @@ header b{font:600 21px "Barlow Semi Condensed",Arial,sans-serif}nav{display:flex
 #inst2{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#f47230;color:#1b0d05;font-weight:600}.find{position:relative;flex:1 1 230px;max-width:360px;margin-left:auto}.find input{width:100%;background:var(--deep2);border-color:#3a666b;color:#fff}.find input::placeholder{color:#b5cdca}
 #sug{position:absolute;z-index:8;left:0;right:0;top:48px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 10px 30px #0005}#sug button{display:flex;justify-content:space-between;width:100%;min-height:44px;align-items:center;border:0;background:none;padding:0 14px;text-align:left}#sug button:hover,#sug button.on{background:var(--soft)}
 </style>
-<header><div class="in"><b>Ammar App</b><nav aria-label="Screens"><a href="#field">Field</a><a href="#alerts">Alerts</a><a href="#jobs">Opportunities</a><a href="#problems">Problems</a><a href="#completion">Completion</a><a href="#history">History</a><a href="#compare">Compare</a><a href="#check">Data check</a><a href="#update">Update</a></nav><button id="inst2" type="button" hidden>Install on desktop</button>
+<header><div class="in"><b>Ammar App</b><nav aria-label="Screens"><a href="#field">Field</a><a href="#alerts">Alerts</a><a href="#jobs">Opportunities</a><a href="#problems">Problems</a><a href="#history">History</a><a href="#compare">Compare</a><a href="#check">Data check</a><a href="#update">Update</a></nav><button id="inst2" type="button" hidden>Install on desktop</button>
 <div class="find"><input id="find" type="search" autocomplete="off" placeholder="Find a well: 318, I-318, iss-318" aria-label="Find a well"><div id="sug" hidden></div></div></div></header>
 <div id="nbar" hidden style="background:#b8431c;color:#fff"><div class="in" style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:10px"><b id="nbt" style="flex:1;min-width:220px"></b><a href="#alerts" id="nbgo" style="color:#fff;font-weight:600;min-height:44px;display:inline-flex;align-items:center">See the changes</a><button id="nbx" type="button" aria-label="Close" style="border:0;background:none;color:#fff;font-size:26px;width:44px;height:44px">×</button></div></div>
 <div id="load" class="in sec mut">Loading the well data…</div>
@@ -47,7 +47,7 @@ header b{font:600 21px "Barlow Semi Condensed",Arial,sans-serif}nav{display:flex
 th button{border:0;background:none;padding:0;font-weight:600;min-height:32px;color:inherit}
 .jcard{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:inherit;text-decoration:none}.jcard:hover{background:var(--soft)}.jcard .big{font-size:34px}
 </style>
-<div id="hero"><div class="in"><div><p class="mut" id="hd"></p><h1 id="ht"></h1><div class="kp" id="kp"></div></div>
+<div class="in sec" id="cf" hidden style="padding-block:20px 24px"><h2><label for="cfq">Well details</label></h2><input id="cfq" type="search" autocomplete="off" placeholder="Type a well: 318, I-318, iss-318" style="width:100%;max-width:520px;margin-top:10px"><div id="cfs" class="tools" style="margin:10px 0 0"></div><div id="cfh"></div><div id="cfb"></div></div><div id="hero"><div class="in"><div><p class="mut" id="hd"></p><h1 id="ht"></h1><div class="kp" id="kp"></div></div>
 <div id="mapbox"><div class="key"><span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#00a888"/></svg>Producing, size is oil rate</span><span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="#e76624"/></svg>Steaming</span><span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.5" fill="none" stroke="#e76624" stroke-width="2.5"/></svg>Soaking</span><span><svg viewBox="0 0 16 16"><path d="M3 3L13 13M13 3L3 13" stroke="#fff" stroke-width="2.4"/></svg>Troubleshooting</span></div>
 <label class="sm" style="margin:8px 0;color:#d7e8e5">Zoom to <select id="mb" aria-label="Zoom the map to a block" style="margin-left:6px;background:#164349;border-color:#3a666b;color:#fff"></select></label>
 <svg id="map" role="img" aria-label="Map of wells by position, status and oil rate"></svg><p class="sm mut" id="mapn"></p></div></div></div>
@@ -72,7 +72,7 @@ th button{border:0;background:none;padding:0;font-weight:600;min-height:32px;col
 <details style="margin-top:12px"><summary style="min-height:44px;padding-top:10px;cursor:pointer">Last 30 days as a table</summary><div class="scroll"><table id="wt"></table></div></details></div>
 <div class="in sec" id="wls" hidden style="padding-top:0"><h2>Whole life, monthly</h2><p class="mut sm" id="wln" style="margin-top:4px"></p><div class="kpi" id="wlk"></div><svg id="wlc" role="img" aria-label="Monthly oil, total fluid, water cut and steam over the well's life" style="margin-top:14px"></svg></div>
 <div class="in sec two" style="padding-top:0"><section><h2>Casing</h2><div id="cas"></div></section><section id="det"></section></div>
-<style>.cpk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 24px;margin-top:18px}@media(max-width:700px){.cpk{grid-template-columns:repeat(2,minmax(0,1fr))}}.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px;margin-top:22px;align-items:start}.cc{border:1px solid var(--line);border-radius:10px;overflow:hidden}.cc h3{background:var(--deep);color:#fff;padding:10px 16px;margin:0}.cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 12px;padding:9px 16px;border-bottom:1px solid var(--line)}.cr:last-child{border-bottom:0}.cr span{color:var(--mut)}.cr b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.cr small{grid-column:2;color:var(--mut);font-size:14px}.cf{padding:9px 16px;background:var(--soft);font-size:14px;color:var(--mut)}.cf b,.cr small b{color:var(--acc)}.wj details{border-top:1px solid var(--line)}.wj summary{cursor:pointer;min-height:44px;padding:10px 0}.wj p{white-space:pre-line;overflow-wrap:anywhere;margin:0 0 14px;max-width:90ch}</style>
+<style>.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,262px),1fr));gap:18px;margin-top:22px;align-items:start}.cc{border:1px solid var(--line);border-radius:10px;overflow:hidden}.cc h3{background:var(--deep);color:#fff;padding:10px 16px;margin:0}.cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 12px;padding:9px 16px;border-bottom:1px solid var(--line)}.cr:last-child{border-bottom:0}.cr span{color:var(--mut)}.cr b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.cr small{grid-column:2;color:var(--mut);font-size:14px}.cf{padding:9px 16px;background:var(--soft);font-size:14px;color:var(--mut)}.cf b,.cr small b{color:var(--acc)}.wj details{border-top:1px solid var(--line)}.wj summary{cursor:pointer;min-height:44px;padding:10px 0}.wj p{white-space:pre-line;overflow-wrap:anywhere;margin:0 0 14px;max-width:90ch}</style>
 <div class="in sec" id="wwo" hidden style="padding-top:0"><h2>Workover history</h2><p class="mut sm" id="won" style="margin-top:4px"></p><div class="tools"><input id="woq" type="search" autocomplete="off" placeholder="Search these jobs: packer, scale, parted…" aria-label="Search this well's jobs" style="flex:1 1 240px;max-width:420px"></div><div id="woj" class="wj"></div><button class="alt" id="wom" type="button" hidden style="margin-top:12px"></button></div>
 <div class="in sec" id="wfl" hidden style="padding-top:0"><h2>Fluid level tests</h2><p class="mut sm" style="margin-top:4px" id="wfn"></p><div class="scroll"><table id="wft" style="margin-top:8px"></table></div></div>
 </main>
@@ -113,9 +113,6 @@ th button{border:0;background:none;padding:0;font-weight:600;min-height:32px;col
 <style>details.ck{border-top:1px solid var(--line);padding-bottom:18px}details.ck summary{cursor:pointer;min-height:48px;padding-top:18px}details.ck summary h2{display:inline;font-size:22px}#kj{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}#kj button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:none}#kj b{color:var(--acc)}</style>
 <div class="in sec"><h1 id="kh"></h1><p class="mut" style="margin-top:10px;max-width:70ch">Numbers in the latest report that break a rule or look copied, and records missing from the other files. Fix them in Excel, then load the file again on Update.</p>
 <div id="kj"></div><div id="kl"></div><h2 id="gh" style="margin-top:36px"></h2><p class="mut sm" style="margin-top:6px">Wells in the latest report whose record is missing from another file.</p><div id="gl"></div></div></main>
-<main id="completion" hidden><div class="in sec"><h1>Completion</h1><p class="mut" style="margin-top:10px;max-width:70ch">Pump, tubing and rods of one well on one page.</p>
-<div class="tools"><input id="cpq" type="search" autocomplete="off" placeholder="Type a well: 318, I-318, iss-318" aria-label="Choose a well" style="flex:1 1 240px;max-width:380px"></div><div id="cps" class="tools" style="margin-top:0"></div>
-<div id="cph"></div><div id="cpb"></div></div></main>
 <main id="history" hidden><div class="in sec"><h1>Workover history</h1><p class="mut" id="hyn" style="margin-top:10px;max-width:70ch"></p>
 <div class="tools"><div class="seg" id="hyv"></div></div>
 <div class="tools"><input id="hyq" type="search" autocomplete="off" placeholder="Well or word: I-318, packer, parted…" aria-label="Search the history by well or word" style="flex:1 1 240px;max-width:380px"><select id="hya" aria-label="Activity"></select><select id="hyb" aria-label="Block"></select><select id="hyp" aria-label="Period"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option><option value="" selected>All years</option></select><label id="hydl" style="display:none;align-items:center;gap:8px;min-height:44px"><input id="hyd" type="checkbox" style="width:20px;height:20px;min-height:0"> Only wells where the two files differ</label></div>
@@ -387,25 +384,36 @@ const LABEL = /(rods?|tbg|tubing|production|prod\.?|completion|kill|acid(?: stim
 const STOP = /\bnotes?\b|\bnb\s*:|\breplaced\b|\bPOOH\b|\bRIH\b|\bplan\b|\bswitched\b|HPJSM|\(\s*[UL]D\s*[,-]/i;
 function count(t, re, bad) {
   const a = []; re.lastIndex = 0;
-  for (let m; (m = re.exec(t));) { const n = +m[1], tail = m[3].split(/\d \d\/\d|\(/)[0], cut = /^.{0,40}?\b(?:jts?|jnts?|joints?|rods)\b/i.exec(tail)?.[0] ?? tail.split(/,|&|\+|- |\band\b|\d{1,3}\s*(?:x|ft)\b/i)[0].replace(n > 12 && bad == NOTR ? /pony.*|polish.*/i : /$^/, ''); if (n && n <= 130 && !bad.test(cut) && !/pony rods?\s*[:;-]*\s*$/i.test(t.slice(Math.max(0, m.index - 16), m.index))) a.push([n, m[2]]); re.lastIndex = m.index + m[0].length - m[3].length; }
+  for (let m; (m = re.exec(t));) { const n = +m[1], tail = m[3].split(/\d \d\/\d|\(/)[0], cut = /^.{0,40}?\b(?:jts?|jnts?|joints?|rods)\b/i.exec(tail)?.[0] ?? tail.split(/,|&|\+|- |\band\b|\d{1,3}\s*(?:x|ft)\b/i)[0].replace(n > 12 ? bad == NOTR ? /pony.*|polish.*/i : /(?<=[li]b\.?\/ft\.? ?)(?:p\/j|pup).*/i : /$^/, ''); if (n && n <= 130 && !bad.test(cut) && !/pony rods?\s*[:;-]*\s*$/i.test(t.slice(Math.max(0, m.index - 16), m.index))) a.push([n, m[2]]); re.lastIndex = m.index + m[0].length - m[3].length; }
   return a;
 }
 const NOTJ = /pup|p\/j|pony|std|stand|nipple|x\.?o\b|packer|pkr|pump|hgr|hanger/i, NOTR = /pony|polish|valve|gate|mg|bar|pup|jt|jnt|joint|tbg/i;
+/* lengths in feet written beside a word: "(8,6,2) ft x 1" pony rods", "Pony rods: 8 and 4 ft", "P/J: (6 & 8) x 3 1/2"" */
+const SIZES = /(?:x\s*)?(?<![\d.])(?:3 1\/2|2 7\/8|2 3\/8|4 1\/2|1 1\/[248]|7\/8|3\/4|5\/8)\s*"?|(?:x\s*)?(?<![\d.\/])1\s*"|\d+(?:\.\d+)?\s*(?:lbs?|ib|ppf)\b[.\/ft]*|\b[JNL]\s*-?\s*\d\d\b/gi;
+function feet(b, side, max) { const a = []; for (const m of b.replace(SIZES, ' ').matchAll(/(?<![\d.])(?:([2-6])\s*x\s*)?(\d+(?:\.\d+)?)/gi)) { const v = +m[2]; if (v > max) { if (side) break; a.length = 0; continue; } if (v >= 1) for (let i = 0; i < (+m[1] || 1); i++) a.push(v); } return a; }
+function beside(b, word, cutB, cutA, max) {
+  const out = []; let from = 0;
+  for (const m of b.matchAll(word)) { if (m.index < from) continue; const pre = b.slice(Math.max(from, m.index - 60), m.index).split(cutB).pop(); let a = feet(pre, 0, max), end = m.index + m[0].length; if (!a.length) { const post = b.slice(end, end + 45).split(cutA)[0]; a = feet(post, 1, max); if (a.length) end += post.length; } out.push(...a); from = end; }
+  return out;
+}
+const PUP = /(?:p\s?\/\s?js?|p\.\s?j|pup\s?(?:joints?|jnts?|jts?))\b/gi;
+const ponies = b => beside(b, /pony(?:\s*rods?)?/gi, /[•;:]|\brods?\b|polish\w*/i, /[•;]|polish|\.\s|\brods?\b/i, 12);
+function polished(b) { const m = /polish/i.exec(b); if (!m) return null; for (const w of [b.slice(Math.max(0, m.index - 45), m.index).split(/[•;:]|\brods?\b/i).pop(), b.slice(m.index, m.index + 50).split(/[•;]|\.\s/)[0]]) { const z = /(?<![\d.])(1 1\/[248]|1(?=\s*"))/.exec(w)?.[1], n = [...w.replace(SIZES, ' ').matchAll(/(?<![\d.])(\d\d)(?![\d.])/g)].map(x => +x[1]).find(x => x >= 14 && x <= 45); if (n) return [n, z || null]; } return null; }
 /* returns {t:[[joints,size]...], k:'kill string', r:[[rods,size]...]} for what one job's text says was left in the well */
 function strings(text) {
-  const s = plain(text), out = {}, L = [...s.matchAll(LABEL)]; let near = -999;
+  const s = plain(text).replace(/(\d) ?x x ?(?=\d)/gi, '$1 x ').replace(/(?<![\dx] ?)\b(3 1\/2|2 7\/8|2 3\/8|4 1\/2)\s*"?\s*x\s*(\d{1,3})\s*(?=j(?:oi)?n?ts?\b)/gi, '$2 x $1" '), out = {}, L = [...s.matchAll(LABEL)]; let near = -999, rb = '', tb = '';
   L.forEach((m, i) => {
     const from = m.index + m[0].length, stop = i + 1 < L.length ? L[i + 1].index : s.length, w = (m[1] || 'tbg').toLowerCase();
     let b = s.slice(from, Math.min(stop, from + 420)); const e = STOP.exec(b); if (e) b = b.slice(0, e.index);
     const r = count(b, ROD, NOTR);
-    if (w.startsWith('rod')) { if (r.length) out.r = r; return; }
-    const t = count(b, TBG, NOTJ); if (t.length) { out.t = m.index - near < 160 ? out.t.concat(t) : t; out.k = /kill|acid|injection/.exec(w)?.[0]; near = m.index; }
-    if (r.length && /rods?\b/i.test(b)) out.r = r;
+    if (w.startsWith('rod')) { if (r.length) { out.r = r; rb = b; } return; }
+    const t = count(b, TBG, NOTJ); if (t.length) { out.t = m.index - near < 160 ? out.t.concat(t) : t; out.k = /kill|acid|injection/.exec(w)?.[0]; near = m.index; tb = b; }
+    if (r.length && /rods?\b/i.test(b)) { out.r = r; rb = b; }
   });
   const c = s.toLowerCase().lastIndexOf('completion data');
-  if (c >= 0) { let b = s.slice(c, c + 900); const e = STOP.exec(b); if (e) b = b.slice(0, e.index); if (!out.t) { const t = count(b, TBG, NOTJ); if (t.length) out.t = t; } if (!out.r) { const r = count(b, ROD, NOTR); if (r.length && /rods?\b/i.test(b)) out.r = r; } }
+  if (c >= 0) { let b = s.slice(c, c + 900); const e = STOP.exec(b); if (e) b = b.slice(0, e.index); if (!out.t) { const t = count(b, TBG, NOTJ); if (t.length) out.t = t; } if (!out.r) { const r = count(b, ROD, NOTR); if (r.length && /rods?\b/i.test(b)) { out.r = r; rb = b; } } }
   if (!out.r) {                            // no list: "RIH with 52 x 1" rods, 8 ft pony rods, polished rod"
-    for (const m of s.matchAll(/RIH (?:w\/|with)[^.;]{0,160}/gi)) { const r = count(m[0], ROD, NOTR); if (r.length && /x (?:1|7\/8) ?"[^;]{0,60}?(?:pony|\d ?(?:ft )?x 1 1\/4)/i.test(m[0]) && r.reduce((x, y) => x + y[0], 0) > 15) out.r = r; }
+    for (const m of s.matchAll(/RIH (?:w\/|with)[^.;]{0,160}/gi)) { const r = count(m[0], ROD, NOTR); if (r.length && /x (?:1|7\/8) ?"[^;]{0,60}?(?:pony|\d ?(?:ft )?x 1 1\/4)/i.test(m[0]) && r.reduce((x, y) => x + y[0], 0) > 15) { out.r = r; rb = m[0]; } }
   }
   if (!out.t) {                            // "RIH with 10 x 3 1/2" joints as kill string"
     const m = [...s.matchAll(/RIH (?:w\/|with|same)?((?:(?!POOH|RIH)[^;•]){0,70}?)(?:(kill string)|secur(?:e|ed|ing) (?:the )?well)((?:(?!POOH|RIH)[^;•]){0,40})/gi)].pop();
@@ -413,18 +421,30 @@ function strings(text) {
       if (v && (m[2] || v[0][0] >= 5 && v[0][0] <= 20 && !/P\/T/i.test(m[1]))) { out.t = v; out.k = 'kill'; } }
   }
   const at = '\\s*(?:is |set |back )?(?:at|@|=|:)?\\s*@?\\s*(\\d{3,4}(?:\\.\\d+)?)(?![\\d])', dep = w => { const m = [...s.matchAll(new RegExp(w + at, 'gi'))].pop(); return m ? +m[1] : null; };
-  const d = dep('pump intake'), e = dep('(?:EOS|end of string|bottom of string)'); if (d) out.d = d; if (d && e && e >= d && e - d < 400) out.e = e;
+  const d = dep('pump intake'), e = dep('(?:EOS|E\\. ?O\\. ?S\\.?|end of (?:the )?string|(?:bottom|btm) of (?:the )?string)'); if (d) out.d = d; if (e && (!d || e >= d && e - d < 400)) out.e = e;   // the two are sometimes written the wrong way round, see below
+  if (out.t && !out.k && out.e && !out.d && /steam|\bCSI\b|injection head/i.test(s) && !/pump(?!\s*(?:out|ed))|\bPCP|\bESP\b/i.test(c >= 0 ? s.slice(c, c + 600) : tb)) out.k = 'steam injection';   // open string, the pump is out
+  if (!out.t && out.e && out.e < 700 && !out.d) { const m = [...s.matchAll(/R[B]?IH w(?:\/|ith) ?(\d{1,2}) x (3 1\/2|2 7\/8)\s*"?\s*(?:tbg |tubing )?j(?:oi)?n?ts?\b/gi)].pop(); if (m && Math.abs(m[1] * 31.2 + 40 - out.e) < 45) { out.t = [[+m[1], m[2]]]; out.k = 'kill'; } }
+  if (out.r) { const y = ponies(rb), p = polished(rb); if (y.length) out.y = y; if (p) out.p = p; }
+  if (out.t && !out.k) {                   // pup joints: before the pump in the list = below it in the well, after it = above it
+    let b = c >= 0 ? s.slice(c + 15, c + 900) : ''; const q = /\brods?\s+strings?\b|\bnotes?\b|\bnb\s*:|\brods?\s*:/i.exec(b); if (q) b = b.slice(0, q.index);
+    const m = /\b(?:pump(?!\s*(?:out|intake))|PCP|PC-|ESP\b)/i.exec(b), lo = m ? b.slice(0, m.index) : '', hi = m ? b.slice(m.index) : tb;
+    const w = /P\/J|pup|WLEG/i.exec(lo); if (w) { const i = lo.lastIndexOf('•', w.index), v = feet(lo.slice(i + 1).split(/•|EOS|E\. ?O|end of|bottom of/i)[0], 1, 12.9).filter(x => x >= 1.5); if (v.length) out.b = v[0]; if (out.b && d && e && Math.abs(d - e - out.b) < .3) { out.d = e; out.e = d; } }
+    const a = beside(hi, PUP, /[•;:]|\bj(?:oi)?n?ts?\b(?:'s)?|intake/i, /[•;]|\d\s*x\s*[23] |\brods?\b|\bj(?:oi)?n?ts?\b/i, 12.9); if (a.length) out.a = a;
+  }
   return out;
 }
 const MOVET = /(?:POOH|RIH|L\/D)[^.;•]{0,60}?(?:tbg|tubing|production|prod\.?|completion|kill|acid) ?(?:strings?|jts?|jnts?|joints?|pump)\b/i, MOVER = /(?:POOH|RIH)[^.;•]{0,60}?(?:rod string|rods string|rotor|(?:[3-9]|\d\d) ?x ?(?:1|7\/8) ?" ?rods)/i;
+const PONYCHG = /\b(?:add(?:ed)?|remov\w+|replac\w+|install\w*|RIH|POOH|L\/D)\b[^.;,•]{0,50}\d[^.;,•]{0,25}pony(?: rods?)?/i;
 /* jobs of one well, newest first: [date, activity, text]. Returns the last listed strings and whether a later job moved them without a new list */
 function lastStrings(jobs) {
   const o = {n: jobs.length}; let mt = 0, mr = 0;
   for (const [d, , text] of jobs) {
-    if (o.t && o.r) break; const x = strings(text);
-    if (!o.t) { if (x.t && x.k && o.r && o.rd > d) mt++;   /* rods went in later, so this was only for a while */ else if (x.t) { o.t = x.t; o.td = d; if (x.k) o.k = x.k; else if (x.d) { o.pi = x.d; if (x.e) o.eo = x.e; } if (mt) o.tm = mt; if (x.d && !x.k && Math.abs(x.t.reduce((a, b) => a + b[0], 0) * 31.2 + 40 - x.d) > 130) o.tx = Math.round(x.d); } else if (MOVET.test(plain(text))) mt++; }
-    if (!o.r) { if (x.r) { o.r = x.r; o.rd = d; if (mr) o.rm = mr; if (x.d && Math.abs(x.r.reduce((a, b) => a + b[0], 0) * 25 + 35 - x.d) > 130) o.rx = Math.round(x.d); } else if (MOVER.test(plain(text))) mr++; }
+    if (o.t && o.r) break; const x = strings(text), tmp = x.t && x.k && o.r && o.rd > d;
+    if (!o.t && !tmp) { if (x.d && !x.k && !o.pi) { o.pi = x.d; o.pd = d; if (mt) o.pn = mt; } if (x.e && !o.eo) { o.eo = x.e; o.ed = d; if (mt) o.en = mt; } }
+    if (!o.t) { if (tmp) mt++;   /* rods went in later, so this was only for a while */ else if (x.t) { o.t = x.t; o.td = d; if (x.k) o.k = x.k; else { if (x.a) o.pa = x.a; if (x.b) o.pb = x.b; } if (mt) o.tm = mt; if (x.d && !x.k && Math.abs(x.t.reduce((a, b) => a + b[0], 0) * 31.2 + 40 - x.d) > 130) o.tx = Math.round(x.d); } else if (MOVET.test(plain(text))) mt++; }
+    if (!o.r) { if (x.r) { o.r = x.r; o.rd = d; if (x.y) o.y = x.y; if (x.p) o.po = x.p; if (mr) o.rm = mr; if (x.d && Math.abs(x.r.reduce((a, b) => a + b[0], 0) * 25 + 35 - x.d) > 130) o.rx = Math.round(x.d); } else { if (MOVER.test(plain(text))) mr++; const c = !o.ym && PONYCHG.exec(plain(text)); if (c) o.ym = [d, c[0].trim()]; } }
   }
+  if (o.pd == o.td) delete o.pd; if (o.ed == o.td) delete o.ed;
   return o;
 }
 const pack = async s => { const b = new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); let t = ''; for (let i = 0; i < b.length; i += 8192) t += String.fromCharCode(...b.subarray(i, i + 8192)); return btoa(t); };
@@ -437,7 +457,7 @@ async function workovers(jobs, wells, info, name, work) {
     const o = wells[w], was = JSON.stringify(o.wo), z = o.wo = lastStrings(a); if (JSON.stringify(z) != was) changed++; if (z.t && z.r) both++;
     work.jobs[w] = await pack(JSON.stringify(a));
   }
-  work.changed = true; info.push({file: name, what: `Workover history: jobs of every well, with tubing joints and rods (both found for ${both} wells)`, rows, changed});
+  work.changed = true; info.push({file: name, what: `Workover history: jobs of every well, with tubing joints, rods, pony rods, P/J and EOS (joints and rods both found for ${both} wells)`, rows, changed});
 }
 async function details(book, wells, info, name, quiet, work) {
   let found = 0;
@@ -570,7 +590,7 @@ function pipes(o){const z=o.wo||{},s=o.str||{},sum=a=>a.reduce((x,y)=>x+y[0],0),
  const out=kill&&t?.wo&&r&&(!z.rd||z.rd<z.td);if(out){r.h=[`Only a ${z.k} string is listed in the well since ${fi(z.td)}. The last rod string was ${E(r.v)} rods`,...r.h];r.v='–'}
  if(!out&&t&&r?.wo&&s.rt==null&&r.v*25>t.v*32+150){r.h=[`The last rod string listed, ${E(r.v)} rods, is longer than the tubing now in the well, so it was taken as pulled`,...r.h];r.v='–'}
  return{t,r,kill:kill&&t?.wo?z.k:null,z}}
-function inWell(o){cpKeep(o);const h=liftHtml(o);$('wsr').hidden=!h;$('wsb').innerHTML=h}
+function inWell(o){const h=liftHtml(o);$('wsr').hidden=!h;$('wsb').innerHTML=h}
 async function wellJobs(o){const n=o.wo?.n;$('wwo').hidden=!n;$('woj').innerHTML='';$('wom').hidden=true;$('woq').value='';if(!n)return;$('won').textContent='Loading the jobs…';let a;try{a=await jobsOf(o.id)}catch(e){if(cur==o)$('won').textContent='The workover history did not load.';return}if(cur!=o)return;let full=false;
  const put=()=>{const q=$('woq').value.trim().toLowerCase(),r=q?a.filter(x=>(x[1]+' '+x[2]).toLowerCase().includes(q)):a,v=full?r:r.slice(0,5);$('won').textContent=q?`${r.length} of ${a.length} jobs`:`${a.length} jobs, ${fi(a[a.length-1][0])} to ${fi(a[0][0])}, newest first`;
   $('woj').innerHTML=v.map((x,i)=>`<details${i||full?'':' open'}><summary><b>${fi(x[0])}</b> ${E(x[1])} <span class="mut sm">${E(brief(x[2]))}</span></summary><p>${E(x[2])}</p></details>`).join('');$('wom').hidden=r.length<=5||full;$('wom').textContent=`Show all ${r.length} jobs`};
@@ -602,29 +622,39 @@ function hyDraw(){const a=hyA;if(!a)return;const q=$('hyq').value.trim(),isW=hyW
 /* ---------- Completion: pump, tubing and rods of one well, the same cards on the well page and on the Completion screen ---------- */
 const nnum=v=>{const m=nv(v);return m==null?null:+m};
 const runLife=(a,b)=>{const x=new Date(a+'T00:00Z'),y=new Date(b+'T00:00Z');if(!(y>=x))return null;let m=(y.getUTCFullYear()-x.getUTCFullYear())*12+y.getUTCMonth()-x.getUTCMonth();const at=k=>{const d=new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+k,1)),e=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();d.setUTCDate(Math.min(x.getUTCDate(),e));return d};if(at(m)>y)m--;const d=Math.round((y-at(m))/864e5),Y=Math.floor(m/12);return{t:[Y?Y+'y':'',m?m%12+'m':'',d+'d'].filter(Boolean).join(' '),n:Math.round((y-x)/864e5)}};
-/* Depth in Last Status is the pump intake. End of string = intake + pup joint below, unless the job wrote it. Rat hole = last tag - end of string */
-function lift(o){const c=pipes(o),z=c.z,p=o.pump||{},s=o.str||{},ls=nnum(p.depth),job=!!z.pi&&!c.kill&&!z.tm&&(!/^\d{4}-/.test(p.rih||'')||z.td>=p.rih),pi=c.kill?null:job?z.pi:ls??(z.tm?null:z.pi)??null,pj=nnum(s.pjb),eo=pi==null?null:job&&z.eo?z.eo:pj!=null&&(!job||ls!=null&&Math.abs(ls-pi)<1)?pi+pj:null,tag=nnum(p.tag),rih=/^\d{4}-\d\d-\d\d$/.test(p.rih||'')?p.rih:null,end=c.kill&&rih&&z.td>=rih?z.td:new Date().toISOString().slice(0,10);
- return{...c,p,s,ls,job,pi,eo,eoJob:!!(job&&z.eo),tag,rat:tag!=null&&eo!=null?tag-eo:null,rih,run:rih?runLife(rih,end):null}}
-function liftHtml(o){const L=lift(o),{t,r,z,p,s,kill}=L,has=t||r||p.kind||p.depth||o.pj||o.hp||o.amp;if(!has)return'';
- const row=(k,v,n)=>v==null||v===''?'':`<div class="cr"><span>${k}</span><b>${v}</b>${n?`<small>${n}</small>`:''}</div>`,ft=v=>v==null?null:f1(v)+' ft',card=(h,b)=>b?`<section class="cc"><h3>${h}</h3>${b}</section>`:'',e=v=>v==null?null:E(v);
- const big=(v,k)=>`<div><div class="big">${v}</div><p class="mut">${k}</p></div>`,src=x=>x?x.h.filter(y=>y!==x.sz).map(y=>`<p>${y}</p>`).join(''):'',foot=x=>x?`<div class="cf">${x}</div>`:'';
- const sizes=(x,a,b,u)=>!x||x.v=='–'?'':(x.wo?a:b).filter(y=>y[0]!=null).map(y=>row(y[1]?y[1]+' in '+u:'Size not written',E(y[0]))).join('');
- const pump=row('Pump type',e([p.kind,p.size].filter(Boolean).join(', ')||null),p.cond?E(p.cond)+' when run':'')+row('Run life',L.run&&L.run.t,L.run&&`${f0(L.run.n)} days${kill?', until the pump was pulled':''}`)+row('Run in hole',L.rih?fi(L.rih):e(p.rih))
-  +row('Pump intake',ft(L.pi),L.pi==null?'':L.job?`Job of ${fi(z.td)}${L.ls!=null&&Math.abs(L.ls-L.pi)>=1?`. <b>Last Status says ${f1(L.ls)}</b>`:''}`:'Last Status')+row('End of string (EOS)',L.eo==null&&L.pi!=null?'–':ft(L.eo),L.eo==null?'Not written in the job or in Last Status':L.eoJob?`Job of ${fi(z.td)}`:'Intake + pup joint below')
-  +row('Last tag',ft(L.tag),p.tagd?E(fi(p.tagd)):'')+row('Rat hole',ft(L.rat),L.rat==null?'':L.rat<0?'<b>Check it:</b> the string ends below the last tag':'Last tag − EOS')+row('Pump length',ft(nnum(p.len)))+row('Clearance',e(p.clr))+row('Serial number',e(p.sn))+row('Make',e(p.mfg));
- const unit=row('Pump jack',e(o.pj))+row('Stroke / SPM or RPM',e(o.sl))+row('Motor, hp',e(o.hp))+row('Motor, amp',e(o.amp));
- const tb=t?row('Total joints',e(t.v))+sizes(t,z.t||[],[[s.t27,'2 7/8'],[s.t35,'3 1/2']],'joints')+(kill?'':row('Pup joints above pump',s.pja==null?null:E(s.pja)+' ft')+row('Pup joint below pump',s.pjb==null?null:E(typeof s.pjb=='number'?f1(s.pjb):s.pjb)+' ft'))+foot(src(t)):'';
- const rd=r?row('Total rods',e(r.v))+sizes(r,z.r||[],[[s.r78,'7/8'],[s.r1,'1']],'rods')+(r.v=='–'?'':row('Pony rods',s.pony==null?null:E(s.pony))+row('Polished rod',e(s.pol)))+foot(src(r)):'';
- return(kill?`<p class="warn">Only a ${kill} string is listed in the well since ${fi(z.td)}. ${p.kind?'Pump details below are the last ones recorded.':''}</p>`:'')+`<div class="cpk">${big(t?E(t.v):'–',kill?`tubing joints, ${kill} string`:'tubing joints')}${big(r?E(r.v):'–','rods')}${big(L.pi==null?'–':f1(L.pi),'pump intake, ft')}${big(L.run?L.run.t:'–','pump run life')}</div>`
-  +`<div class="cg">${card('Pump',pump)}${card('Tubing string',tb)}${card('Rod string',rd)}${card('Surface unit',unit)}</div>`}
-let cpw=null;const cpKeep=o=>{cpw=o.id;try{localStorage.setItem('completion-well',o.id)}catch(e){}};
-function completion(){if(!cpw)try{cpw=localStorage.getItem('completion-well')}catch(e){}
- const o=W.find(x=>x.id==cpw)||act.filter(x=>x.str?.tt&&x.str?.rt).sort((a,b)=>(b.o||0)-(a.o||0))[0]||W.find(x=>x.str)||W[0];$('cps').innerHTML='';$('cpq').value='';if(!o){$('cph').innerHTML='<p class="mut">There is no well data yet.</p>';$('cpb').innerHTML='';return}
- const draw_=o=>{cpKeep(o);$('cps').innerHTML='';$('cph').innerHTML=`<h2 style="margin-top:20px">${link(o)}</h2><p class="mut">${[o.block?'Block '+E(o.block):'',o.form?'Formation '+E(o.form):'',o.st!=null&&o.last==last?SN[o.st]:'Not in the latest report'].filter(Boolean).join(', ')}</p>${o.lsp?`<p class="warn"><b>Well problem:</b> ${E(o.lsp)}</p>`:''}`;$('cpb').innerHTML=liftHtml(o)||'<p class="mut" style="margin-top:14px">No pump, tubing or rod record on file for this well.</p>'};
- const hits=()=>{const q=$('cpq').value.trim(),f=hyWell(q),k=q.toLowerCase();return q?W.filter(x=>f?f(x.id):x.id.toLowerCase().startsWith(k)).sort((a,b)=>(b.last==last)-(a.last==last)).slice(0,8):[]};
- $('cpq').oninput=()=>{const h=hits();$('cps').innerHTML=h.map(x=>`<button class="alt" type="button" data-w="${E(x.id)}">${E(x.id)}</button>`).join('')||($('cpq').value.trim()?'<p class="mut">No well by that name</p>':'')};
- $('cpq').onkeydown=e=>{if(e.key=='Enter'){const h=hits();if(h[0]){$('cpq').value='';$('cpq').blur();draw_(h[0])}}};
- $('cps').onclick=e=>{const b=e.target.closest('button');if(b){$('cpq').value='';draw_(W.find(x=>x.id==b.dataset.w))}};draw_(o)}
+/* Every completion number comes from the newest workover job that writes it, and from Last Status when the jobs do not.
+   Depth in Last Status is the pump intake. End of string = intake + pup joint below, unless a job wrote it. Rat hole = last tag - end of string */
+const lens=v=>v==null||v===''?null:Array.isArray(v)?v:/^[\d.\s,'’+&]+$/.test(String(v))?(String(v).match(/\d+(?:\.\d+)?/g)||[]).map(Number):null,lenT=v=>{const a=lens(v);return a?.length?a.join(' + ')+' ft':v==null||v===''?null:E(v)},lenEq=(a,b)=>{const x=lens(a),y=lens(b);if(!x||!y||x.length!=y.length)return false;const s=z=>[...z].sort((m,n)=>m-n),p=s(x),q=s(y);return p.every((m,k)=>Math.abs(m-q[k])<.11)};
+function lift(o){const c=pipes(o),{t,r,z}=c,p=o.pump||{},s=o.str||{},ls=nnum(p.depth),iso=/^\d{4}-\d\d-\d\d$/.test(p.rih||''),rih=iso?p.rih:null,ok=d=>!rih||d>=rih,pd=z.pd||z.td,ed=z.ed||z.td,job=!!z.pi&&!c.kill&&!z.pn&&ok(pd),ejob=!!z.eo&&!z.en&&(c.kill||ok(ed));
+ const pick=(a,d,b)=>a!=null?{v:a,d,ls:b!=null&&!lenEq(a,b)?b:null}:b!=null&&b!==''?{v:b}:null,tj=t?.wo&&!c.kill,rj=r?.wo,out=!r||r.v=='–';
+ const below=c.kill||!t?null:pick(tj&&z.pb!=null?[z.pb]:null,z.td,s.pjb),above=c.kill||!t?null:pick(tj&&z.pa||null,z.td,s.pja),pony=out?null:pick(rj&&z.y||null,z.rd,s.pony),pol=out?null:rj&&z.po?{v:z.po[0]+' ft'+(z.po[1]?' × '+z.po[1]+' in':''),d:z.rd,ls:s.pol&&nnum(s.pol)!=z.po[0]?s.pol:null}:s.pol?{v:String(s.pol)}:null;
+ const pi=c.kill?null:job?z.pi:ls??(z.pn?null:z.pi)??null,bj=below&&lens(below.v)?.[0],eo=ejob?z.eo:pi!=null&&bj!=null?pi+bj:null,tag=nnum(p.tag),end=c.kill&&rih&&z.td>=rih?z.td:new Date().toISOString().slice(0,10);
+ return{...c,p,s,ls,job,pi,pd,ed,eo,eoJob:ejob,below,above,pony,pol,tag,rat:!c.kill&&tag!=null&&eo!=null?tag-eo:null,rih,run:rih?runLife(rih,end):null}}
+/* four cards, each number once. The source is written once under a card, and beside a number only when it has another source or the two files differ */
+function liftHtml(o){const L=lift(o),{t,r,z,p,s,kill}=L;if(!(t||r||p.kind||p.depth||o.pj||o.hp||o.amp))return'';
+ const row=(k,v,n)=>v==null||v===''?'':`<div class="cr"><span>${k}</span><b>${v}</b>${n?`<small>${n}</small>`:''}</div>`,none='<i class="mut">None listed</i>',ft=v=>v==null?null:f1(v)+' ft',e=v=>v==null||v===''?null:E(v),his=d=>`History, job of ${fi(d)}`,LS='Last Status',ne=x=>`<b>Last Status says ${x}</b>`,join=(...a)=>a.filter(Boolean).join('. ');
+ const card=(h,b,f)=>b?`<section class="cc"><h3>${h}</h3>${b}${f?.length?`<div class="cf">${f.map(x=>`<p>${x}</p>`).join('')}</div>`:''}</section>`:'';
+ const len=(k,x,base,f)=>row(k,x?f(x.v):none,x?join((x.d?his(x.d):LS)!=base&&(x.d?his(x.d):LS),x.ls!=null&&ne(f(x.ls))):''),pipe=(k,x,a,u)=>row(k,x.v=='–'?'None now':`${E(x.v)}${a.length==1&&a[0][1]?` × ${a[0][1]} in`:' '+u}`,a.length>1&&x.v!='–'?a.map(y=>`${E(y[0])} × ${y[1]?y[1]+' in':'size not written'}`).join(' + '):'');
+ const foot=(x,base)=>['Source: '+base,...x.h.filter(y=>y!==x.sz&&!/^(Same count|Listed in the job|From Last Status)/.test(y))],ls=(...a)=>a.filter(y=>y[0]!=null);
+ const db=L.job?his(L.pd):L.pi!=null?LS:null,eb=L.eoJob?his(L.ed):'Pump intake + P/J below',eos=b=>row('End of string (EOS)',L.eo==null?none:ft(L.eo),L.eo==null?'':join(eb!=b&&eb,L.eoJob&&L.pi!=null&&L.eo<L.pi-.5&&'<b>Check it:</b> above the pump intake'));
+ const pump=row('Pump',e([p.kind,p.size,p.cond&&String(p.cond).toLowerCase()].filter(Boolean).join(', ')))+row('Run in hole',L.rih?fi(L.rih):e(p.rih))+row('Run life',L.run&&`${L.run.t} (${f0(L.run.n)} days)`,kill?'Until the pump was pulled':'')
+  +(L.pi==null?'':row('Pump intake',ft(L.pi),L.job&&L.ls!=null&&Math.abs(L.ls-L.pi)>=1?ne(ft(L.ls)):''))+(kill?'':eos(db))+row('Last tag',ft(L.tag),p.tagd?E(fi(p.tagd)):'')+row('Rat hole (tag − EOS)',ft(L.rat),L.rat!=null&&L.rat<0?'<b>Check it:</b> the string ends below the last tag':'')
+  +row('Pump length',ft(nnum(p.len)))+row('Clearance',e(p.clr))+row('Serial number',e(p.sn))+row('Make',e(p.mfg));
+ const ts=t&&(t.wo?his(z.td):LS),rs=r&&(r.wo?his(z.rd):LS);
+ const tub=t?pipe('Tubing joints',t,t.wo?z.t:ls([s.t27,'2 7/8'],[s.t35,'3 1/2']),'joints')+(kill?eos(ts):len('P/J above pump',L.above,ts,lenT)+len('P/J below pump',L.below,ts,lenT)):'';
+ const rod=r&&!kill?pipe('Rods',r,r.wo?z.r:ls([s.r78,'7/8'],[s.r1,'1']),'rods')+(r.v=='–'?'':len('Pony rods',L.pony,rs,lenT)+len('Polished rod',L.pol,rs,E)+(z.ym&&r.wo&&z.ym[0]>z.rd?row('Later pony rod change',E(z.ym[1]),his(z.ym[0])):'')):'';
+ const unit=row('Pump jack',e(o.pj))+row('Stroke / SPM or RPM',e(o.sl))+row('Motor, hp',e(o.hp))+row('Motor, amp',e(o.amp)),last_=kill&&z.r?` The last rod string was ${z.r.reduce((x,y)=>x+y[0],0)} rods.`:'';
+ return(kill?`<p class="warn">Only a ${kill} string is listed in the well since ${fi(z.td)}.${last_}</p>`:'')+`<div class="cg">${card(kill?(p.kind?'Last pump':'Depths'):'Pump and depths',pump,[db&&db!=LS?`Source: ${LS}. Pump intake${eb==db?' and EOS':''}: ${db}`:'Source: '+LS])}${card(kill?`Tubing (${kill} string)`:'Tubing',tub,t&&foot(t,ts))}${card('Rods',rod,r&&foot(r,rs))}${card('Surface unit',unit)}</div>`}
+let cfw=null;
+/* a well box and its cards. Used on the first page (cf). One matching well opens while typing */
+const cpHead=o=>`<h2 style="margin-top:20px">${link(o)}</h2><p class="mut">${[o.block?'Block '+E(o.block):'',o.form?'Formation '+E(o.form):'',o.st!=null&&o.last==last?SN[o.st]:'Not in the latest report'].filter(Boolean).join(', ')}</p>${o.lsp?`<p class="warn"><b>Well problem:</b> ${E(o.lsp)}</p>`:''}`;
+function cpBox(p,first,on){const q=$(p+'q'),s=$(p+'s'),show=o=>{$(p+'h').innerHTML=o?cpHead(o):'';$(p+'b').innerHTML=o?liftHtml(o)||'<p class="mut" style="margin-top:14px">No pump, tubing or rod record on file for this well.</p>':'';on?.(o)};
+ const hits=()=>{const t=q.value.trim(),f=hyWell(t),k=t.toLowerCase();return t?W.filter(x=>f?f(x.id):x.id.toLowerCase().startsWith(k)).sort((a,b)=>(b.last==last)-(a.last==last)).slice(0,8):[]};
+ q.oninput=()=>{const h=hits(),t=q.value.trim();s.innerHTML=h.length>1?h.map(x=>`<button class="alt" type="button" data-w="${E(x.id)}">${E(x.id)}</button>`).join(''):t&&!h.length?'<p class="mut">No well by that name</p>':'';if(h.length==1)show(h[0]);else if(on)show(null)};
+ q.onkeydown=e=>{if(e.key=='Enter'){const h=hits();if(h[0]){s.innerHTML='';q.value=h[0].id;q.blur();show(h[0])}}};
+ s.onclick=e=>{const b=e.target.closest('button');if(b){s.innerHTML='';q.value=b.dataset.w;show(W.find(x=>x.id==b.dataset.w))}};s.innerHTML='';show(first)}
+/* first page: empty until a well is typed, and the same well is still there when you come back */
+function front(){$('cf').hidden=!W.length;if(W.length){const o=W.find(x=>x.id==cfw)||null;$('cfq').value=o?o.id:'';cpBox('cf',o,x=>cfw=x?x.id:null)}}
 async function well(o){cur=o;$('addc').onclick=()=>{cmp=[o.id,...cmp.filter(x=>x!=o.id)].slice(0,4);keep();location.hash='#compare'};$('wn').innerHTML=`${E(o.id)} ${o.st!=null&&o.last==last?`<span class="pill" style="vertical-align:middle">${SN[o.st]}</span>`:''}`;
  $('ws').textContent=[o.prod&&o.prod!=o.id?o.prod+' in the production report':'',o.block?'Block '+o.block:'',o.form?'Formation '+o.form:'',o.last?(o.last==last?'report of '+fi(o.last):'last reported '+fi(o.last)):'no production history'].filter(Boolean).join(', ');
  $('wk').innerHTML=o.last?[[f1(o.o),'BOPD'],[f1(o.q),'BFPD'],[pc(o.wc),'water cut'],[f0(o.t),'WHT, °C'],[f0(o.f),'DFL above pump, ft'],[E(o.whp??'–'),'WHP, psi'],[f1(o.hrs),'hours on']].map(k=>`<div><div class="big">${k[0]}</div><p class="mut">${k[1]}</p></div>`).join(''):'';
@@ -809,8 +839,8 @@ function gaps(){const g=[['Casing sizes and depths',o=>!(o.cas&&(o.cas[6]||o.cas
  $('gh').textContent=`Missing records: ${any.length} of ${act.length} wells`;$('gl').innerHTML=g.map(([n,f,s])=>{const r=act.filter(f);return`<section style="margin-top:24px"><h3>${n}: ${r.length} wells</h3><p class="mut sm" style="margin:4px 0 8px">Add them in ${s}</p><p style="line-height:2">${r.map(link).join(' &nbsp; ')||'Complete'}</p></section>`}).join('')}
 
 const draw={},redraw=()=>{for(const k in draw)draw[k]?.()};let last='',lw0=0;const ro=new ResizeObserver(()=>{const w=document.body.clientWidth;if(w!=lw0){lw0=w;redraw()}});
-function go(){hide();const h=location.hash.slice(1)||'field',o=h.startsWith('well-')&&W.find(x=>slug(x)=='#'+h),v=o?'well':h=='gaps'?'check':['alerts','jobs','problems','completion','history','compare','check','update'].includes(h)?h:'field';for(const i of['field','well','alerts','jobs','problems','completion','history','compare','check','update'])$(i).hidden=i!=v;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(v=='well')well(o);else if(v=='alerts')alerts();else if(v=='jobs')jobs();else if(v=='problems')problems();else if(v=='completion')completion();else if(v=='history')historyTab();else if(v=='check')check();else if(v=='compare')compare();else if(v=='update')upd();else field();scrollTo(0,0)}
+function go(){hide();const h=location.hash.slice(1)||'field',o=h.startsWith('well-')&&W.find(x=>slug(x)=='#'+h),v=o?'well':h=='gaps'?'check':['alerts','jobs','problems','history','compare','check','update'].includes(h)?h:'field';for(const i of['field','well','alerts','jobs','problems','history','compare','check','update'])$(i).hidden=i!=v;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v=='well')well(o);else if(v=='alerts')alerts();else if(v=='jobs')jobs();else if(v=='problems')problems();else if(v=='history')historyTab();else if(v=='check')check();else if(v=='compare')compare();else if(v=='update')upd();else{field();front()}scrollTo(0,0)}
 const key=s=>s.toUpperCase().replace(/ISS/,'I').replace(/CSS/,'C').replace(/[^A-Z0-9]/g,'').replace(/([A-Z]+)0+(?=\d)/,'$1');
 let sel=0,hits=[];const sug=$('sug'),find=$('find');
 const look=()=>{const q=key(find.value);if(!q){sug.hidden=true;return}const n=/^\d+$/.test(q)?q.replace(/^0+/,''):null;hits=W.map(o=>{const k=key(o.id),d=k.replace(/^\D+/,'');const s=n?(d==n?0:d.startsWith(n)?2:9):(k==q?0:k.startsWith(q)?1:9);return[s+(o.last==last?0:.5),o]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,7).map(x=>x[1]);sel=0;sug.hidden=false;sug.innerHTML=hits.map((o,i)=>`<button type="button" class="${i?'':'on'}" data-i="${i}"><b>${E(o.id)}</b><span class="mut sm">${o.block?'Block '+E(o.block)+', ':''}${o.last==last?SN[o.st]??'':'not in latest report'}</span></button>`).join('')||'<p style="padding:12px 14px">No well by that name</p>'},pick=o=>{if(!o)return;find.value='';sug.hidden=true;find.blur();location.hash=slug(o)};
